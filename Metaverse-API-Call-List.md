@@ -20,10 +20,11 @@ MVS will support flush blockchain data run-time via websocket in future.
 
 ##Restful-API
 Now MVS doesn't support Restful-API because of MVS compatiblity for Bitcoin APIs ('getaddress' is not Restful).
+
 However, MVS support [**GET/ POST/ DELETE/ PUT**] methods, It will move to Restful-API in future aslo.
 So, We recommend to use POST method for all commands in present.
 
-All HTPP-API must use URI **"api"** at front.
+All HTTP-API must use URI **"api"** at front.
 #### Json-Response Instance:
 1. if we use mvs-cli will be
 ```shell
