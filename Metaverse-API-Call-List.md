@@ -1,4 +1,4 @@
-#Metaverse Restful-API/Json-RPC Call List
+#Metaverse HTTP-API/Json-RPC Call List
 ##Overview
 Metaverse support all [Libbbitcoin original commands](https://github.com/libbitcoin/libbitcoin-explorer/wiki).
 
@@ -6,20 +6,24 @@ Examples:
 * "seed" to genarate one random number
 * "fetch-balance" to inquiry balance for mvs addresses
 
-However, MVS has extended friendly-commands like as how satoshi-bitcoin used for users.
+However, MVS has *extended* friend-commands like as how satoshi-bitcoin provide to users.
 * "getnewaccount" to create a new account with name/authority for mnemnic-seed
 * "gewnewaddress" with a account name, MVS will give you one address based on BIP32/BIP39
 
 ##Websocket 
-Now MVS support websocket communication for command-line.
-Users don't need to call mvs-cli right now.
+MVS support websocket communication for command-line.
+Actually Users don't need to call mvs-cli right now.
+
 (示意图)
+
 MVS will support flush blockchain data run-time via websocket in future.
 
 ##Restful-API
-MVS support Restful-API call, support [**GET/ POST/ DELETE/ PUT**] methods.
-Currently, We recommend to use POST method for all commands.
-All Restful-API must use URI **"api"** at front.
+Now MVS doesn't support Restful-API because of MVS compatiblity for Bitcoin APIs ('getaddress' is not Restful).
+However, MVS support [**GET/ POST/ DELETE/ PUT**] methods, It will move to Restful-API in future aslo.
+So, We recommend to use POST method for all commands in present.
+
+All HTPP-API must use URI **"api"** at front.
 #### Json-Response Instance:
 1. if we use mvs-cli will be
 ```shell
@@ -103,12 +107,13 @@ params:
 on success:
 ```json
 {
-	"mnemonic":"xxx",
+    "mnemonic":"xxx",
     "publickey":"xxx"
 }
 ```
 
 * ***getnewaddress***
+
 get a new address from a account
 text respone
 params:
@@ -122,28 +127,33 @@ on success:
 ```
 
 * ***sendfrom***
+
 For ETP
 params:
 ```
 [$accountname] [$accountauth] [$address]
 ```
 * ***creasteasset***
+
 For create asset at local
 ```
 [$accountname]
 ```
 * ***issuefrom***
+
 For register asset on mvs blockchain
 ```
 [$accountname] [$accountauth] [$address]
 ```
 * ***sendassetfrom***
+
 For send to someone your asset
 ```
 [$accountname] [$accountauth] [$address]
 ```
 
 * ***getaccount***
+
 get account info
 ```
 [$accountname]
@@ -156,5 +166,5 @@ get account info
 ```
 
 
-original commands
-----------------
+##Original commands
+See [Libbbitcoin original commands](https://github.com/libbitcoin/libbitcoin-explorer/wiki).
