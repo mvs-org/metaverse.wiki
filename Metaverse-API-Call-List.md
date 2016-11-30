@@ -81,12 +81,18 @@ Post-man executing graph:
 ##Json-RPC 
 All Json-RPC must use URI **"rpc"** at front.
 Actually Json-RPC is similar with Rest-API
-You will work on "/rpc/" URI always, then post json
+You will work on "/rpc" URI always, then post json
 ```json
 {
 	"method":"getnewaccount",
 	"params":"accountname accountauth"
 }
+```
+
+**All Json-RPC call must add accountname,accountauth in HTTP header. **
+```
+accountname=xxx
+accountauth=xxx
 ```
 
 ##Call List
@@ -98,15 +104,14 @@ Both Rest-API and Json-RPC get error will response this json format:
 }
 ```
 
+Authorized with cookie, do not need to post **[$accountname]** field.
+
 * ***getnewaccount***
-create new account
-Json response
-params: 
 ```
-[$accountname] [$accountauth]
-```
-on success:
-```json
+Desc: Create new account
+Response: Json
+Params:  [$accountname] [$accountauth]
+On success:
 {
     "mnemonic":"xxx",
     "publickey":"xxx"
@@ -114,57 +119,110 @@ on success:
 ```
 
 * ***getnewaddress***
-
-get a new address from a account
-text respone
-params:
 ```
-[$accountname]
-```
-on error: format same as  getnewaccount
-on success:
-```
+Desc: Get a new address from a account
+Response: text 
+params: [$accountname]
+On success:
 1CqC5du4Mb1tHjEqfosoLNyY2h6XVgmP4t
 ```
 
 * ***sendfrom***
+```
+Desc: For ETP
+Response: 
+params: [$address]
+```
 
-For ETP
-params:
-```
-[$accountname] [$accountauth] [$address]
-```
 * ***creasteasset***
+```
+Desc: For create asset at local
+Response: 
+params: [$accountname]
+```
 
-For create asset at local
-```
-[$accountname]
-```
 * ***issuefrom***
+```
+Desc: For register asset on mvs blockchain
+Response:
+params: [$address]
+```
 
-For register asset on mvs blockchain
-```
-[$accountname] [$accountauth] [$address]
-```
 * ***sendassetfrom***
-
-For send to someone your asset
 ```
-[$accountname] [$accountauth] [$address]
+Desc: For send to someone your asset
+Response: 
+params: [$address]
 ```
 
 * ***getaccount***
-
-get account info
 ```
-[$accountname]
-```
-```json
+Desc: get account info
+Response: 
+params: [$accountname]
+On success:
 {
 	"name":"xxx",
     "balance":"xxx"
 }
 ```
+
+* ***stop***
+* ***start***
+* ***setadmin***
+* ***getinfo***
+* ***getpeerinfo***
+* ***ping***
+* ***addnode***
+* ***getmininginfo***
+* ***backupwallet***
+* ***importwallet***
+* ***lockwallet***
+* ***backupaccount***
+* ***importaccount***
+* ***switchaccount***
+* ***listaccounts***
+* ***getnewaccount***
+* ***getaccount***
+* ***lockaccount***
+* ***setaccountinfo***
+* ***listaddresses***
+* ***getnewaddress***
+* ***getaddress***
+* ***getblock***
+* ***signmessage***
+* ***verifymessage***
+* ***createmultisig***
+* ***addmultisigaddress***
+* ***validateaddress***
+* ***listbalances***
+* ***getbalance***
+* ***getaddressbalance***
+* ***getaccountbalance***
+* ***listtxs***
+* ***gettx***
+* ***getaddresstx***
+* ***getaccounttx***
+* ***send***
+* ***sendmore***
+* ***sendfrom***
+* ***sendwithmsg***
+* ***sendwithmsgfrom***
+* ***listassets***
+* ***getasset***
+* ***getaddressasset***
+* ***getaccountasset***
+* ***createasset***
+* ***issue***
+* ***issuefrom***
+* ***issuemore***
+* ***issuemorefrom***
+* ***sendasset***
+* ***sendassetfrom***
+* ***getdid***
+* ***setdid***
+* ***sendwithdid***
+* ***settxfee***
 
 
 ##Original commands
