@@ -10,6 +10,8 @@ However, MVS has *extended* friend-commands like as how satoshi-bitcoin provide 
 * "getnewaccount" to create a new account with name/authority for mnemnic-seed
 * "gewnewaddress" with a account name, MVS will give you one address based on BIP32/BIP39
 
+But MVS does not support the conception "Account" in original commands.
+
 ##Websocket 
 MVS support websocket communication for command-line.
 Actually Users don't need to call mvs-cli right now.
@@ -122,7 +124,7 @@ On success:
 ```
 Desc: Get a new address from a account
 Response: text 
-params: [$accountname]
+params: [$accountname] [$accountauth]
 On success:
 1CqC5du4Mb1tHjEqfosoLNyY2h6XVgmP4t
 ```
@@ -131,7 +133,7 @@ On success:
 ```
 Desc: For ETP
 Response: 
-params: [$address]
+params: [$accountname] [$accountauth] [$address]
 ```
 
 * ***creasteasset***
