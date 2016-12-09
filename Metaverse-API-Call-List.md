@@ -112,7 +112,7 @@ Both Rest-API and Json-RPC get error will response this json format:
 }
 ```
 
-**Must login first, then post APIs, posting [$accountname] [$accountauth] is unnecessary.**
+**Must login first, then post APIs, posting [$accountname] [$accountauth] is unnecessary, excepting "getnewaccount"**
 If use command-line with extension-commands, must post [$accountname] [$accountauth]
 
 All commands as below is extension-commands:
@@ -123,7 +123,7 @@ there are space between each paramters in value.
 
 * ***getnewaccount***
 ```
-Desc: Create new account for "register" function
+Desc: Create new account for "register" function, must post [$accountname] [$accountauth]
 Response: Json
 params:  [$accountname] [$accountauth]
 On success:
