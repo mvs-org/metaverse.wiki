@@ -88,7 +88,9 @@ Post-man executing graph:
 
 ##Json-RPC 
 All Json-RPC must use URI **"rpc"** as the front of URI.
+
 Actually Json-RPC is similar with HTTP-API
+
 You will work on "/rpc" URI always, then post json
 ```json
 {
@@ -97,7 +99,7 @@ You will work on "/rpc" URI always, then post json
 }
 ```
 
-**All Json-RPC call must add accountname,accountauth in HTTP header. **
+**All Json-RPC call must add accountname,accountauth in HTTP header.**
 ```
 accountname=xxx
 accountauth=xxx
@@ -115,11 +117,11 @@ Both Rest-API and Json-RPC get error will response this json format:
 **Must login first, then post APIs, posting [$accountname] [$accountauth] is unnecessary, excepting "getnewaccount"**
 If use command-line with extension-commands, must post [$accountname] [$accountauth]
 
-All commands as below is extension-commands:
+All commands as below are extension-commands:
 ---------------------
 
 "params" is always the key
-there are space between each paramters in value.
+There are space between each paramters in value.
 
 * ***getnewaccount***
 ```
@@ -307,3 +309,20 @@ mining stoped.
 
 ##Original commands
 See [Libbbitcoin original commands](https://github.com/libbitcoin/libbitcoin-explorer/wiki).
+
+**No [$accountname] [$accountauth] required for original commands.**
+
+* ***fetch-balance***
+```
+Desc: inquiry specified address balance 
+params: [$address] 
+Response: json
+on success:
+```
+* ***fetch-tx***
+```
+Desc: inquiry specified tx
+params: [$tx-hash] 
+Response: json
+on success:
+```
