@@ -122,6 +122,8 @@ All commands as below are extension-commands:
 
 "params" is always the key
 There are space between each paramters in value.
+[ ] for required paramters
+( ) for optional paramters
 
 * ***getnewaccount***
 ```
@@ -203,7 +205,39 @@ on success:
 * ***send***
 ```
 Desc: send ETP to other account
-params: [$accountname] [$accountauth] [$target_address] [$satoshi_amount]
+params: [$accountname] [$accountauth] [$target_address] [$satoshi_amount] ( -f $fee )
+Response: json
+on success:
+{
+    "transaction": {
+        "hash": "9486cb52db428c267854dd197495263676e0f3c5f122633f78ef39960c7523e0",
+        "inputs": [
+            {
+                "address": "1NyoThWXCRL7ykfN5bYRADtHdi9shAmHtK",
+                "previous_output": {
+                    "hash": "e87ad5eb94a6936dcb2c86fe97ac219fc2d940f7dcf8658b5fd63f8ec451119d",
+                    "index": "0"
+                },
+                "script": "[ 30450221008c8a6cca1eb51055ea64a1a8ef3aea41cc0637ca50276d1a85a44182be0682c502204172a15a924cc17583a0d0853e0a76493636064b45f62e78f336a3249b93df9d01 ] [ 027dd78b5199d67956dfbeedd7bfc562f87199125ff2c44fd7a6d5df331fa89536 ]",
+                "sequence": "4294967295"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "address": "1GRheH1GgrfPc7Dr9DbrqjwG4auj4KSrE3",
+                "script": "dup hash160 [ a935cbf118340293e7e8ed4a7a9c6f765ad72ad2 ] equalverify checksig",
+                "value": "123123456"
+            }
+        ],
+        "version": "1"
+    }
+}
+```
+* ***sendmore***
+```
+Desc: sendmore ETP to other accounts
+params: [$accountname] [$accountauth] [-r $target_address:$satoshi_amount]... ( -f $fee )
 Response: json
 on success:
 {
