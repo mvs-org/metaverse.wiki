@@ -122,8 +122,10 @@ All commands as below are extension-commands:
 
 "params" is always the key
 There are space between each paramters in value.
-[ ] for required paramters
-( ) for optional paramters
+
+[ ] for required parameters
+
+( ) for optional parameters
 
 * ***getnewaccount***
 ```
