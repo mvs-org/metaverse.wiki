@@ -7,14 +7,14 @@ Examples:
 * "fetch-balance" to inquiry balance for mvs addresses
 
 However, MVS has *extended* friend-commands like as how satoshi-bitcoin provide to users.
-* "getnewaccount" to create a new account with name/authority for mnemnic-seed
-* "gewnewaddress" with a account name, MVS will give you one address based on BIP32/BIP39
+* "getnewaccount" create new account with name/password, mvs give a mnemonic seed for HD account.
+* "gewnewaddress" create new address under this account, based on BIP32/BIP39.
 
-So, we got 2 types of command interface:
+Now, we have 2 classes for command interfaces:
 * extension-command
-support Account, Mining
+support Account, Mining provided by bitcoin.
 * original-command
-no Account, Mining support
+no Account/Mining support provided by libbitcoin.
 
 If use extension-command, must post authorization(account name/account password) to MVS.
 
@@ -27,9 +27,9 @@ Actually Users don't need to call mvs-cli right now.
 MVS will support flush blockchain data run-time via websocket in future.
 
 ##Restful-API
-Now MVS doesn't support Restful-API because of MVS compatiblity for Bitcoin APIs ('getaddress' is not Restful).
+Now MVS doesn't support Restful-API because of compatibility for Bitcoin APIs ('getaddress' is not Restful).
 
-However, MVS support [**GET/ POST/ DELETE/ PUT**] methods, It will move to Restful-API in future aslo.
+However, MVS support [**GET/ POST/ DELETE/ PUT**] methods, It will move to Restful-API in future.
 So, We recommend to use POST method for all commands in present.
 
 All HTTP-API must use **"api"** as beginer of URI.
