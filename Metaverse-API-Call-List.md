@@ -111,8 +111,10 @@ Both Rest-API and Json-RPC get error will response this json format:
 Login
 -------------------------------------
 If using HTTP-API only:
-extension-commands, must post [$accountname] [$accountauth]
-**no Account? using "getnewaccount" get new account firstly**
+
+extension-commands, must post [$accountname] [$accountauth].
+
+**no Account? using "getnewaccount" to create a new account firstly**
 
 
 All commands as below are extension-commands:
