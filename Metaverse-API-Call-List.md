@@ -95,14 +95,8 @@ You will work on "/rpc" URI always, then post json
 ```json
 {
 	"method":"getnewaccount",
-	"params":"accountname accountauth"
+	"params":["accountname", "accountauth"]
 }
-```
-
-**All Json-RPC call must add accountname,accountauth in HTTP header.**
-```
-accountname=xxx
-accountauth=xxx
 ```
 
 ##Call List
@@ -114,8 +108,12 @@ Both Rest-API and Json-RPC get error will response this json format:
 }
 ```
 
-**Must login first, then post APIs, posting [$accountname] [$accountauth] is unnecessary, excepting "getnewaccount"**
-If use command-line with extension-commands, must post [$accountname] [$accountauth]
+Login
+-------------------------------------
+If using HTTP-API only:
+extension-commands, must post [$accountname] [$accountauth]
+**no Account? using "getnewaccount" get new account firstly**
+
 
 All commands as below are extension-commands:
 ---------------------
