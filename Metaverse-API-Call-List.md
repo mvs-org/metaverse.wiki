@@ -196,8 +196,22 @@ Response: json
 on success:
 {
     "balances": [
-        "{\n    \"balance\": {\n        \"address\": \"1A1pdan1QgE6mASWtPdNdmRNiXGbLtd6st\",\n        \"confirmed\": \"0\",\n        \"received\": \"0\",\n        \"unspent\": \"0\"\n    }\n}\n",
-        "{\n    \"balance\": {\n        \"address\": \"1MzpeCbAYKXaEjGLcLSqQJSjvRxTQCLdQ6\",\n        \"confirmed\": \"1975000000000\",\n        \"received\": \"1985000000000\",\n        \"unspent\": \"1975000000000\"\n    }\n}\n"
+        {
+            "balance": {
+                "address": "MRRBw9sN6BjpnFEpKsz96rkwfNhYpCN1ad",
+                "confirmed": "0",
+                "received": "0",
+                "unspent": "0"
+            }
+        },
+        {
+            "balance": {
+                "address": "MCi9yQat7ES1hRv4e8fiDen7kGpj18bdJo",
+                "confirmed": "10929119999000",
+                "received": "10929149999000",
+                "unspent": "10929119999000"
+            }
+        }
     ]
 }
 ```
@@ -352,11 +366,85 @@ Desc: inquiry specified address balance
 params: [$address] 
 Response: json
 on success:
+{
+    "balance": {
+        "address": "MCi9yQat7ES1hRv4e8fiDen7kGpj18bdJo",
+        "confirmed": "10965519999000",
+        "received": "10965549999000",
+        "unspent": "10965519999000"
+    }
+}
 ```
+
+* ***fetch-utxo***
+```
+Desc: inquiry utxo by specified address
+params: [$amount] [$address] 
+Response: json
+on success:
+{
+    "points": [
+        {
+            "hash": "98b466972edfc59b12b617924c2c3b2ef761035f00d366781645e25c58b37116",
+            "index": "1"
+        }
+    ],
+    "change": "19999000"
+}
+```
+
 * ***fetch-tx***
 ```
 Desc: inquiry specified tx
 params: [$tx-hash] 
 Response: json
 on success:
+{
+    "transaction": {
+        "hash": "98b466972edfc59b12b617924c2c3b2ef761035f00d366781645e25c58b37116",
+        "inputs": [
+            {
+                "address": "MCi9yQat7ES1hRv4e8fiDen7kGpj18bdJo",
+                "previous_output": {
+                    "hash": "0ddac9a4e35f81b0dd36d6f56b372c30f7881eafa5a1f515972f151748cece34",
+                    "index": "0"
+                },
+                "script": "[ 3044022060b91c66145e81dc6f5d534d9aaaa5bdc3bd4ce32b86ab915ef3a4a9c179bffb022076af557eb72e4af7b94bed94a8968f853ae876a46f37177861f2daa986f821c801 ] [ 02d5949f18fb9c817cd3cd5c7b356cc1baa373e89b203db447e3d7b3f8ac6d3e0b ]",
+                "sequence": "4294967295"
+            },
+            {
+                "address": "MCi9yQat7ES1hRv4e8fiDen7kGpj18bdJo",
+                "previous_output": {
+                    "hash": "45b9b4b7151d30e4674c7f5f6243416520fbd519dd91c66479c7268abe6e326c",
+                    "index": "0"
+                },
+                "script": "[ 3045022100a6905f466cd045271393571efb4b15db42e3e06758b0a8733b4c13f073c8cee40220787370709495759060a7de524c059d26bb2da1e207a7252e1759989994a6208d01 ] [ 02d5949f18fb9c817cd3cd5c7b356cc1baa373e89b203db447e3d7b3f8ac6d3e0b ]",
+                "sequence": "4294967295"
+            },
+            {
+                "address": "MCi9yQat7ES1hRv4e8fiDen7kGpj18bdJo",
+                "previous_output": {
+                    "hash": "b6dbce3c7ea934704eb4cd949544d2027ccc8a5250ed2e29aabdf8ad8d37e222",
+                    "index": "0"
+                },
+                "script": "[ 304402207c0e6ce7c1ad24e65b09335171350e3797fed8722c71a6bd6ced933a321fada5022067c5d0d1f30f035eb251f935088bcfdf32aaa0f489ff2bc6868a8acb0901fc9801 ] [ 02d5949f18fb9c817cd3cd5c7b356cc1baa373e89b203db447e3d7b3f8ac6d3e0b ]",
+                "sequence": "4294967295"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "address": "MAEnrKjeQH85cFw3FdeM4FeHNbt9V6vMLX",
+                "script": "dup hash160 [ 19a6b90462ff1c65c6dd1aed592abb3e68efcb43 ] equalverify checksig",
+                "value": "10000000"
+            },
+            {
+                "address": "MCi9yQat7ES1hRv4e8fiDen7kGpj18bdJo",
+                "script": "dup hash160 [ 34c3d64de5e544ab3a5bc13d7ecfe5bdbde1e830 ] equalverify checksig",
+                "value": "19999000"
+            }
+        ],
+        "version": "1"
+    }
+}
 ```
