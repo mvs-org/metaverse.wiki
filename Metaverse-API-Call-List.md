@@ -12,7 +12,7 @@ However, MVS has *extended* friend-commands like as how satoshi-bitcoin provide 
 
 Now, we have 2 classes for command interfaces:
 * extension-command
-support Account, Mining provided by bitcoin.
+Account/Mining provided by metaverse.
 * original-command
 no Account/Mining support provided by libbitcoin.
 
