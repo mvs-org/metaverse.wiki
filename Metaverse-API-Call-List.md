@@ -99,7 +99,7 @@ You will work on "/rpc" URI always, then post json
 }
 ```
 
-##Call List
+##Error response message
 
 Both Rest-API and Json-RPC get error will response this json format:
 ```json
@@ -114,28 +114,25 @@ If using HTTP-API only:
 
 extension-commands, must post [$accountname] [$accountauth].
 
-**no Account? using "getnewaccount" to create a new account firstly**
+**no Account? please use "getnewaccount" to create a new account firstly**
+
 
 
 All commands as below are extension-commands:
 ---------------------
-
-"params" is always the key
-There are space between each paramters in value.
-
 [ ] for required parameters
 
 ( ) for optional parameters
 
 * ***getnewaccount***
 ```
-Desc: Create new account for "register" function, must post [$accountname] [$accountauth]
+Desc: Create new account for "register" , support /English/中文/espania/日本語/any
 Response: Json
-params:  [$accountname] [$accountauth]
+params:  [$accountname] [$accountauth] (-l $language)
 On success:
 {
-    "mnemonic":"xxx",
-    "main-address":"xxx"
+    "mnemonic":"待 节 源 别 吏 巴 缆 近 裕 畜 鞋 咱 恒 燃 吃 纳 建 根 袭 梅 宪 汪 币 运",
+    "default-address":"MJ3mjUJqfLUbzZXWpDWiNqbUdbGeY2Y23b"
 }
 ```
 
@@ -155,16 +152,16 @@ On success:
 
 * ***getnewaddress***
 ```
-Desc: Get a new address from a account
+Desc: Get a new address from a account by mnemonic
 Response: text 
 params: [$accountname] [$accountauth]
 On success:
 1CqC5du4Mb1tHjEqfosoLNyY2h6XVgmP4t
 ```
 
-* ***getaddress***
+* ***listaddresses***
 ```
-Desc: list all address from this account
+Desc: list all addresses of this account
 Response: 
 params: [$accountname] [$accountauth]
 Response: json
@@ -179,7 +176,7 @@ on success:
 
 * ***getbalance***
 ```
-Desc: got total balance from this account
+Desc: got total balance of this account
 params: [$accountname] [$accountauth]
 Response: json
 on success:
@@ -300,7 +297,42 @@ Response: text
 on success:
 mining stoped.
 ```
+* ***createasset***
+```
+Desc: create asset at local, not issue yet
+params: [$accountname] [$accountauth] [-s $asset_symbol] [-v $volume] (-d desc) (-t $type) (-i $issuer) 
+Response: text
+on success:
+```
 
+* ***getasset***
+```
+Desc: 
+params: [$accountname] [$accountauth] 
+Response: text
+on success:
+```
+
+* ***issuefrom***
+```
+Desc: 
+params: [$accountname] [$accountauth] 
+Response: text
+on success:
+```
+
+* ***sendassetfrom***
+```
+Desc: 
+params: [$accountname] [$accountauth] 
+Response: text
+on success:
+```
+
+
+
+Not implement yet (in developing) as below:
+------------------------
 * ***setadmin***
 * ***getinfo***
 * ***getpeerinfo***
@@ -314,11 +346,8 @@ mining stoped.
 * ***importaccount***
 * ***switchaccount***
 * ***listaccounts***
-* ***getnewaccount***
-* ***getaccount***
 * ***lockaccount***
 * ***setaccountinfo***
-* ***listaddresses***
 * ***getnewaddress***
 * ***getaddress***
 * ***getblock***
@@ -327,16 +356,12 @@ mining stoped.
 * ***createmultisig***
 * ***addmultisigaddress***
 * ***validateaddress***
-* ***listbalances***
-* ***getbalance***
 * ***getaddressbalance***
 * ***getaccountbalance***
 * ***listtxs***
 * ***gettx***
 * ***getaddresstx***
 * ***getaccounttx***
-* ***send***
-* ***sendmore***
 * ***sendfrom***
 * ***sendwithmsg***
 * ***sendwithmsgfrom***
