@@ -282,7 +282,7 @@ on success:
 
 * ***start***
 ```
-Desc: list balance of each address of this account
+Desc: start solo mining with this account
 params: [$accountname] [$accountauth]
 Response: text
 on success:
@@ -291,7 +291,7 @@ mining started.
 
 * ***stop***
 ```
-Desc: list balance of each address of this account
+Desc: stop solo mining with this account
 params: [$accountname] [$accountauth]
 Response: text
 on success:
