@@ -303,14 +303,30 @@ Desc: create asset at local, not issue yet
 params: [$accountname] [$accountauth] [-s $asset_symbol] [-v $volume] (-d desc) (-t $type) (-i $issuer) 
 Response: text
 on success:
+CH created at local, you can issue it.
 ```
 
 * ***getasset***
 ```
-Desc: 
+Desc: qurey asset details
 params: [$accountname] [$accountauth] 
-Response: text
+Response: json
 on success:
+{
+    "assets": {
+        "asset": {
+            "address": "",
+            "status": "2",
+            "quantity": "10000",
+            "symbol": "CH",
+            "maximum_supply": "10000",
+            "asset_type": "0",
+            "issuer": "chenhao",
+            "detail address": "",
+            "description": ""
+        }
+    }
+}
 ```
 
 * ***issuefrom***
