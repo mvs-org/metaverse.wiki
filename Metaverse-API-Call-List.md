@@ -59,7 +59,7 @@ Response:
 ```json
 {
   "mnemonic": "end indicate drama sail sell visit great race setup street bomb island opinion bracket panther scan chief squeeze retire meat park begin tongue frozen",
-  "main-address": "1KEPXppU2fcjoxuZp8MhYaPAvgydPY2Ung"
+  "default-address": "MKEPXppU2fcjoxuZp8MhYaPAvgydPY2Ung"
 }
 ```
 
