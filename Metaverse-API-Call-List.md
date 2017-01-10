@@ -303,7 +303,7 @@ Desc: create asset at local, not issue yet
 params: [$accountname] [$accountauth] [-s $asset_symbol] [-v $volume] (-d desc) (-t $type) (-i $issuer) 
 Response: text
 on success:
-CH created at local, you can issue it.
+CHENHAO.CUP created at local, you can issue it.
 ```
 
 * ***getasset***
@@ -331,10 +331,43 @@ on success:
 
 * ***issuefrom***
 ```
-Desc: 
-params: [$accountname] [$accountauth] 
+Desc: issue the creadted asset from your account address
+params: [$accountname] [$accountauth] [$address] [$asset_symbol] 
 Response: text
 on success:
+{
+    "transaction": {
+        "hash": "81d97975828265085a99d36de5535b6d83e072715d9cd1b293361462be394a99",
+        "inputs": [
+            {
+                "address": "tPXaFoN27kgAqJKQMMDUq18sRwZwB64RsB",
+                "previous_output": {
+                    "hash": "f03ba98fad2113d5acbd8100551eec14f8177c07594a72b2d2431a6c7071f8c3",
+                    "index": "0"
+                },
+                "script": "[ 3045022100b19566d7507eb4b5950b076fcebbee66606461d33ffdc8177f031558fb87c9a9022044b7e8e2528419338ceb0497b3dac5d838b64ffabd56f22a0722200e6bce325101 ] [ 03cdc4a01e2fcc4a50567e713a2d04f7e12e05f267a6ba834e75629601c10c3804 ]",
+                "sequence": "4294967295"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "address": "tPXaFoN27kgAqJKQMMDUq18sRwZwB64RsB",
+                "script": "dup hash160 [ b61f1313d8f56323d4515fec4745ed20ef4c07a3 ] equalverify checksig",
+                "value": "999980000",
+                "attachment": {
+                    "symbol": "ERIC.WEIGHT.100",
+                    "maximum_supply": "100000",
+                    "asset_type": "0",
+                    "issuer": "chenhao",
+                    "address": "tPXaFoN27kgAqJKQMMDUq18sRwZwB64RsB",
+                    "description": "for testing description"
+                }
+            }
+        ],
+        "version": "1"
+    }
+}
 ```
 
 * ***sendassetfrom***
