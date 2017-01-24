@@ -136,6 +136,7 @@ On success:
 ```
 
 has implemented (see detail with help command):
+----------------------------------------
 * ***getnewaccount***
 * ***getaccount***
 * ***getnewaddress***
