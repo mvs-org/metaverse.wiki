@@ -87,7 +87,7 @@ Post-man executing graph:
 (示意图)
 
 ##Json-RPC 
-All Json-RPC must use URI **"rpc"** as the front of URI.
+All Json-RPC must use URI **"rpc"** as the front of URI. such as : "***/rpc/getnewaccount***"
 
 Actually Json-RPC is similar with HTTP-API
 
@@ -152,7 +152,7 @@ has implemented (see detail with help command):
 * ***getasset***
 * ***issue***
 * ***issuefrom***
-* ***sendasset**
+* ***sendasset***
 * ***sendassetfrom***
 * ***listtxs***
 * ***listassets***
