@@ -120,13 +120,12 @@ extension-commands, must post [$accountname] [$accountauth].
 
 All commands as below are extension-commands:
 ---------------------
-[ ] for required parameters
+please use help command for details, or access [api documents](http://mvs.live/api-list/)
 
-( ) for optional parameters
-
+example:
 * ***getnewaccount***
 ```
-Desc: Create new account for "register" , support /English/中文/espania/日本語/any
+Desc: Create new account for "register" , support English/中文/日本語/espania/any
 Response: Json
 params:  [$accountname] [$accountauth] (-l $language)
 On success:
@@ -136,253 +135,31 @@ On success:
 }
 ```
 
+has implemented (see detail with help command):
+* ***getnewaccount***
 * ***getaccount***
-```
-Desc: get account info
-Response: 
-params: [$accountname] [$accountauth]
-On success:
-{
-	"name":"x1",
-    "mnemonic":"forum super bench parrot duty cliff cannon clump gossip panda other truth cable blossom toast ski thrive violin blood response card mass race corn",
-	"hd_index":14,
-	"priority":1
-}
-```
-
 * ***getnewaddress***
-```
-Desc: Get a new address from a account by mnemonic
-Response: text 
-params: [$accountname] [$accountauth]
-On success:
-1CqC5du4Mb1tHjEqfosoLNyY2h6XVgmP4t
-```
-
 * ***listaddresses***
-```
-Desc: list all addresses of this account
-Response: 
-params: [$accountname] [$accountauth]
-Response: json
-on success:
-{
-    "addresses": [
-        "1A1pdan1QgE6mASWtPdNdmRNiXGbLtd6st",
-        "1MzpeCbAYKXaEjGLcLSqQJSjvRxTQCLdQ6"
-    ]
-}
-```
-
 * ***getbalance***
-```
-Desc: got total balance of this account
-params: [$accountname] [$accountauth]
-Response: json
-on success:
-{
-    "total-confirmed": "2320000000000",
-    "total-received": "2375000000000",
-    "total-unspent": "2320000000000"
-}
-```
-
 * ***listbalances***
-```
-Desc: list balance of each address of this account
-params: [$accountname] [$accountauth]
-Response: json
-on success:
-{
-    "balances": [
-        {
-            "balance": {
-                "address": "MRRBw9sN6BjpnFEpKsz96rkwfNhYpCN1ad",
-                "confirmed": "0",
-                "received": "0",
-                "unspent": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "MCi9yQat7ES1hRv4e8fiDen7kGpj18bdJo",
-                "confirmed": "10929119999000",
-                "received": "10929149999000",
-                "unspent": "10929119999000"
-            }
-        }
-    ]
-}
-```
-
 * ***send***
-```
-Desc: send ETP to other account
-params: [$accountname] [$accountauth] [$target_address] [$satoshi_amount] ( -f $fee )
-Response: json
-on success:
-{
-    "transaction": {
-        "hash": "9486cb52db428c267854dd197495263676e0f3c5f122633f78ef39960c7523e0",
-        "inputs": [
-            {
-                "address": "1NyoThWXCRL7ykfN5bYRADtHdi9shAmHtK",
-                "previous_output": {
-                    "hash": "e87ad5eb94a6936dcb2c86fe97ac219fc2d940f7dcf8658b5fd63f8ec451119d",
-                    "index": "0"
-                },
-                "script": "[ 30450221008c8a6cca1eb51055ea64a1a8ef3aea41cc0637ca50276d1a85a44182be0682c502204172a15a924cc17583a0d0853e0a76493636064b45f62e78f336a3249b93df9d01 ] [ 027dd78b5199d67956dfbeedd7bfc562f87199125ff2c44fd7a6d5df331fa89536 ]",
-                "sequence": "4294967295"
-            }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "address": "1GRheH1GgrfPc7Dr9DbrqjwG4auj4KSrE3",
-                "script": "dup hash160 [ a935cbf118340293e7e8ed4a7a9c6f765ad72ad2 ] equalverify checksig",
-                "value": "123123456"
-            }
-        ],
-        "version": "1"
-    }
-}
-```
+* ***sendfrom***
 * ***sendmore***
-```
-Desc: sendmore ETP to other accounts
-params: [$accountname] [$accountauth] [-r $target_address:$satoshi_amount]... ( -f $fee )
-Response: json
-on success:
-{
-    "transaction": {
-        "hash": "9486cb52db428c267854dd197495263676e0f3c5f122633f78ef39960c7523e0",
-        "inputs": [
-            {
-                "address": "1NyoThWXCRL7ykfN5bYRADtHdi9shAmHtK",
-                "previous_output": {
-                    "hash": "e87ad5eb94a6936dcb2c86fe97ac219fc2d940f7dcf8658b5fd63f8ec451119d",
-                    "index": "0"
-                },
-                "script": "[ 30450221008c8a6cca1eb51055ea64a1a8ef3aea41cc0637ca50276d1a85a44182be0682c502204172a15a924cc17583a0d0853e0a76493636064b45f62e78f336a3249b93df9d01 ] [ 027dd78b5199d67956dfbeedd7bfc562f87199125ff2c44fd7a6d5df331fa89536 ]",
-                "sequence": "4294967295"
-            }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "address": "1GRheH1GgrfPc7Dr9DbrqjwG4auj4KSrE3",
-                "script": "dup hash160 [ a935cbf118340293e7e8ed4a7a9c6f765ad72ad2 ] equalverify checksig",
-                "value": "123123456"
-            }
-        ],
-        "version": "1"
-    }
-}
-```
-
 * ***start***
-```
-Desc: start solo mining with this account
-params: [$accountname] [$accountauth]
-Response: text
-on success:
-mining started.
-```
-
 * ***stop***
-```
-Desc: stop solo mining with this account
-params: [$accountname] [$accountauth]
-Response: text
-on success:
-mining stoped.
-```
+* ***stopall***
 * ***createasset***
-```
-Desc: create asset at local, not issue yet
-params: [$accountname] [$accountauth] [-s $asset_symbol] [-v $volume] (-d desc) (-t $type) (-i $issuer) 
-Response: text
-on success:
-CHENHAO.CUP created at local, you can issue it.
-```
-
 * ***getasset***
-```
-Desc: qurey asset details
-params: [$accountname] [$accountauth] 
-Response: json
-on success:
-{
-    "assets": {
-        "asset": {
-            "address": "",
-            "status": "2",
-            "quantity": "10000",
-            "symbol": "CH",
-            "maximum_supply": "10000",
-            "asset_type": "0",
-            "issuer": "chenhao",
-            "detail address": "",
-            "description": ""
-        }
-    }
-}
-```
-
+* ***issue***
 * ***issuefrom***
-```
-Desc: issue the creadted asset from your account address
-params: [$accountname] [$accountauth] [$address] [$asset_symbol] 
-Response: text
-on success:
-{
-    "transaction": {
-        "hash": "81d97975828265085a99d36de5535b6d83e072715d9cd1b293361462be394a99",
-        "inputs": [
-            {
-                "address": "tPXaFoN27kgAqJKQMMDUq18sRwZwB64RsB",
-                "previous_output": {
-                    "hash": "f03ba98fad2113d5acbd8100551eec14f8177c07594a72b2d2431a6c7071f8c3",
-                    "index": "0"
-                },
-                "script": "[ 3045022100b19566d7507eb4b5950b076fcebbee66606461d33ffdc8177f031558fb87c9a9022044b7e8e2528419338ceb0497b3dac5d838b64ffabd56f22a0722200e6bce325101 ] [ 03cdc4a01e2fcc4a50567e713a2d04f7e12e05f267a6ba834e75629601c10c3804 ]",
-                "sequence": "4294967295"
-            }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "address": "tPXaFoN27kgAqJKQMMDUq18sRwZwB64RsB",
-                "script": "dup hash160 [ b61f1313d8f56323d4515fec4745ed20ef4c07a3 ] equalverify checksig",
-                "value": "999980000",
-                "attachment": {
-                    "symbol": "ERIC.WEIGHT.100",
-                    "maximum_supply": "100000",
-                    "asset_type": "0",
-                    "issuer": "chenhao",
-                    "address": "tPXaFoN27kgAqJKQMMDUq18sRwZwB64RsB",
-                    "description": "for testing description"
-                }
-            }
-        ],
-        "version": "1"
-    }
-}
-```
-
+* ***sendasset**
 * ***sendassetfrom***
-```
-Desc: 
-params: [$accountname] [$accountauth] 
-Response: text
-on success:
-```
-
+* ***listtxs***
+* ***listassets***
 
 
 Not implement yet (in developing) as below:
 ------------------------
-* ***setadmin***
 * ***getinfo***
 * ***getpeerinfo***
 * ***ping***
@@ -393,7 +170,6 @@ Not implement yet (in developing) as below:
 * ***lockwallet***
 * ***backupaccount***
 * ***importaccount***
-* ***switchaccount***
 * ***listaccounts***
 * ***lockaccount***
 * ***setaccountinfo***
@@ -407,31 +183,26 @@ Not implement yet (in developing) as below:
 * ***validateaddress***
 * ***getaddressbalance***
 * ***getaccountbalance***
-* ***listtxs***
 * ***gettx***
 * ***getaddresstx***
 * ***getaccounttx***
-* ***sendfrom***
 * ***sendwithmsg***
 * ***sendwithmsgfrom***
-* ***listassets***
 * ***getasset***
 * ***getaddressasset***
 * ***getaccountasset***
-* ***createasset***
-* ***issue***
-* ***issuefrom***
-* ***issuemore***
-* ***issuemorefrom***
-* ***sendasset***
-* ***sendassetfrom***
 * ***getdid***
 * ***setdid***
 * ***sendwithdid***
 * ***settxfee***
+* ***changepasswd***
+* ***changepasswdext***
+* ***encodeattachtx***
 
 
 ##Original commands
+For the some low-level commands such as qurey utxo by address, recommand to use original commands.
+
 See [Libbbitcoin original commands](https://github.com/libbitcoin/libbitcoin-explorer/wiki).
 
 **No [$accountname] [$accountauth] required for original commands.**
