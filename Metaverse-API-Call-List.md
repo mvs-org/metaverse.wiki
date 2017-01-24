@@ -1,4 +1,4 @@
-#Metaverse HTTP-API/Json-RPC Call List
+#Metaverse Json-RPC/HTTP Call List
 ##Overview
 Metaverse support all [Libbbitcoin original commands](https://github.com/libbitcoin/libbitcoin-explorer/wiki).
 
