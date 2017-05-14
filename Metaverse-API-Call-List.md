@@ -85,8 +85,9 @@ Show some existed account. Please see help message for details.
 
 ### >>> Address
 generate new address from specified account.
-**Main-net address begin as 'M': MSCc2y6fyu31fkX4dAwp2qsAPuurcc86rM**
-**test-new address begin as 't': tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w**
+* **main-net address begin as 'M': MSCc2y6fyu31fkX4dAwp2qsAPuurcc86rM**
+* **test-net address begin as 't': tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w**
+We show examples in testnet.
 
 #### getnewaddress
 ```bash
@@ -289,6 +290,7 @@ see transactions that related my account.
 
 #### sendfrom
 This is a sample command that will send transaction specifically.
+
 **My change will goes to your sender address.**
 ```bash
 ./mvs-cli sendfrom chenhao chenhao tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ 100000000
@@ -321,9 +323,112 @@ This is a sample command that will send transaction specifically.
             },
             {
                 "index": "1",
-                "address": "tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt",
+                "address": "tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt", // mychange here
                 "script": "dup hash160 [ f95f5272a1d8219035fadd48c06561c56026da35 ] equalverify checksig",
                 "value": "99980000",
+                "attachment": {
+                    "type": "etp"
+                }
+            }
+        ],
+        "version": "1"
+    }
+}
+```
+
+#### send
+**My change goes to one random address of my account.**
+```bash
+./mvs-cli send chenhao chenhao  tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ 100000000
+```
+```json
+{
+    "transaction": {
+        "hash": "f1dfefd3c7d515700fbec92f86cf0194377e2c872021310f985b6381562dc910",
+        "inputs": [
+            {
+                "address": "tMe7kzY2riAPh7cNDgr97choBkbNnQPu1y",
+                "previous_output": {
+                    "hash": "e32a01a71d764c595f6113e603dc4bc9dca666702265345d4deb09d4dd09ae11",
+                    "index": "1"
+                },
+                "script": "[ 3044022021b1a11570a1a3f6a4137f13f8ecddf0c0cdbab94183b2d7c5c7e0d96b794793022068888553d0ca8b61ce731f8b7f43e2c42766fece81f9ed8da73fae83ffcfcdcb01 ] [ 03369e1179a441c27651349af19aaec7384b4793fe3740fcb94dab955c0c2954b5 ]",
+                "sequence": "4294967295"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "index": "0",
+                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
+                "script": "dup hash160 [ f009dd1d8e5fed1bf95afb7f1e208e963b6ee430 ] equalverify checksig",
+                "value": "100000000",
+                "attachment": {
+                    "type": "etp"
+                }
+            },
+            {
+                "index": "1",
+                "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp", // mychange here
+                "script": "dup hash160 [ b955ec8cc2a3521c429118dc381950392810a8da ] equalverify checksig",
+                "value": "99980000",
+                "attachment": {
+                    "type": "etp"
+                }
+            }
+        ],
+        "version": "1"
+    }
+}
+```
+
+#### sendmore
+send to multi-receivers.
+
+**My change goes to one random address of my account, but you can also specify a address which option --mychange.**
+```bash
+./mvs-cli sendmore chenhao chenhao  -r tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ:100000000 -m tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp
+```
+```json
+{
+    "transaction": {
+        "hash": "2546f9890c807cb7836836af6bad5bcc2eca31959ce436e799c77b03f2af03fa",
+        "inputs": [
+            {
+                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
+                "previous_output": {
+                    "hash": "f1dfefd3c7d515700fbec92f86cf0194377e2c872021310f985b6381562dc910",
+                    "index": "0"
+                },
+                "script": "[ 3045022100d6953369049c5779c5b61e1d9dafa723e93ef49d9dd98537af7aec3b6db0b8fe0220570ab848c3ad41098770ee2e6e55657c0d1d779bf69f7fef331cbe8e0dd41d8d01 ] [ 03b7810a12b300f1246778648ea57bd63edd260bac8016dde3175d613f5740b644 ]",
+                "sequence": "4294967295"
+            },
+            {
+                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
+                "previous_output": {
+                    "hash": "deea7cb817ca27936d5c77178b6b1fffcde4ca83a5e5f6ce0d764319f756618c",
+                    "index": "0"
+                },
+                "script": "[ 30440220210d84a37928c1fdad1b25a5ffac4be9f6674a3d2e149e1dfce089a2b3469f0302201a019411f1654c73ddc7ff9157faa21adefe2040374e9febaceaff83bb15c72501 ] [ 03b7810a12b300f1246778648ea57bd63edd260bac8016dde3175d613f5740b644 ]",
+                "sequence": "4294967295"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "index": "0",
+                "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp", // mychange here
+                "script": "dup hash160 [ b955ec8cc2a3521c429118dc381950392810a8da ] equalverify checksig",
+                "value": "99990000",
+                "attachment": {
+                    "type": "etp"
+                }
+            },
+            {
+                "index": "1",
+                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
+                "script": "dup hash160 [ f009dd1d8e5fed1bf95afb7f1e208e963b6ee430 ] equalverify checksig",
+                "value": "100000000",
                 "attachment": {
                     "type": "etp"
                 }
