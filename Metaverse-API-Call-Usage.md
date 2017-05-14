@@ -1,5 +1,5 @@
-#Metaverse Json-RPC/HTTP Call List
-##Overview
+# Metaverse Json-RPC Call List
+## Overview
 Metaverse support all [Libbbitcoin original commands](https://github.com/libbitcoin/libbitcoin-explorer/wiki).
 
 Examples: 
@@ -24,8 +24,8 @@ All Json-RPC must use URI **"rpc"** as the front of URI: "***/rpc/***"
 
 #### Example for generate new account:
 if we use mvs-cli, it would be
-```shell
-mvs-cli getnewaccount $accountname $accountauth
+```bash
+./mvs-cli getnewaccount $accountname $accountauth
 ```
 
 if we post json to /rpc/:
@@ -55,4 +55,4 @@ Both Rest-API and Json-RPC get error will response this json format:
 }
 ```
 
-please use help to get details of each command, or access [api documents](http://mvs.live/api-list/):
+See [JSON-RPC CALL LIST](https://github.com/mvs-live/metaverse/wiki/Metaverse-API-Call-List), or see aslo: [metaverse api documents](http://mvs.live/api-list/).(updating)
