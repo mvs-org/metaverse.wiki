@@ -1,7 +1,8 @@
 ## Examples
 
-**please replace '$some' with your own parameter as below.**
-*all rpc-call access localhost:port is '127.0.0.1:8820'*
+*please replace '$some' with your own parameter as below.*
+
+**all rpc-call access localhost:port is '127.0.0.1:8820'**
 
 if we use
 ```bash
