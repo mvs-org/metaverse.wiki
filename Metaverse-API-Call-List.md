@@ -339,7 +339,7 @@ see transactions that related my account.
 ### sendfrom
 This is a sample command that will send transaction specifically.
 
-**My change will goes to your sender address.**
+**My change will goes to my sender address.**
 ```bash
 ./mvs-cli sendfrom chenhao chenhao tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ 100000000
 ```
@@ -385,7 +385,7 @@ This is a sample command that will send transaction specifically.
 ```
 
 ### send
-**My change goes to one random address of my account.**
+**My change goes to one random existed address of my account.**
 ```bash
 ./mvs-cli send chenhao chenhao  tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ 100000000
 ```
@@ -433,7 +433,7 @@ This is a sample command that will send transaction specifically.
 ### sendmore
 send to multi-receivers.
 
-**My change goes to one random address of my account, but you can also specify a address which option --mychange.**
+**My change goes to one existed random address of my account, but you can also specify a address which option --mychange.**
 ```bash
 ./mvs-cli sendmore chenhao chenhao  -r tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ:100000000 -m tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp
 ```
