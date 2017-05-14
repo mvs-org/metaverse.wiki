@@ -26,7 +26,7 @@ Obviously, you can use help command for all commands.
 
 ## CALL LIST
 
-### Account
+### >>> Account
 MVS Accounts are based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
 
 It's unnecessary to protect a lot of your random-private-keys, only one master-key which is mnemonic for 24 words.
@@ -56,7 +56,7 @@ Show some existed account. Please see help message for details.
 }
 ```
 
-### importaccount
+#### importaccount
 ```
 ./mvs-cli importaccount -n importaccount -p importaccountpasswd -i 10 grass proud sight meat normal quarter diagram explain slush mansion dawn gravity catalog task survey kiss major brick suit tenant version symptom lecture trial
 ```
@@ -80,7 +80,7 @@ Show some existed account. Please see help message for details.
 }
 ```
 
-### Address
+### >>> Address
 generate new address from specified account.
 **Main-net address begin as 'M': MSCc2y6fyu31fkX4dAwp2qsAPuurcc86rM**
 **test-new address begin as 't': tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w**
@@ -105,7 +105,7 @@ tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w
 ```
 
 
-### Balances
+### >>> Balances
 #### getbalance
 Show total-balance of this account.
 ```
@@ -134,33 +134,6 @@ list balance of each address of this account.
                 "confirmed": "318060000000",
                 "received": "318060000000",
                 "unspent": "318060000000",
-                "frozen": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "tA9gWjofgvKrB9kkKaewjAQVYtij6R8u1C",
-                "confirmed": "0",
-                "received": "0",
-                "unspent": "0",
-                "frozen": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "tA56jx4ZkC23ARR2TSGjVzNGHG79t9Lah1",
-                "confirmed": "394639990000",
-                "received": "394639990000",
-                "unspent": "394639990000",
-                "frozen": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "tERYkpJmvEyfSv7BdpYt2RdXcXfJ4WuQu4",
-                "confirmed": "0",
-                "received": "0",
-                "unspent": "0",
                 "frozen": "0"
             }
         },
@@ -206,15 +179,6 @@ list balance of each address of this account.
                 "confirmed": "131299990000",
                 "received": "252499990000",
                 "unspent": "131299990000",
-                "frozen": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
-                "confirmed": "0",
-                "received": "0",
-                "unspent": "0",
                 "frozen": "0"
             }
         }
