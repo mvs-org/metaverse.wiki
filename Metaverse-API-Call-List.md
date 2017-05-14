@@ -220,6 +220,42 @@ see balance of any address of whole network.
 
 ## >>> Transaction
 
+### fetch-tx
+see transaction of specified hash.
+```bash
+./mvs-cli fetch-tx 90085d2fbc39290220548bb2c719c1863714507395175c8ea8e622359410ac72
+```
+```json
+{
+    "transaction": {
+        "hash": "90085d2fbc39290220548bb2c719c1863714507395175c8ea8e622359410ac72",
+        "inputs": [
+            {
+                "previous_output": {
+                    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                    "index": "4294967295"
+                },
+                "script": "[ 03396301 ]",
+                "sequence": "0"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "index": "0",
+                "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp",
+                "script": "dup hash160 [ b955ec8cc2a3521c429118dc381950392810a8da ] equalverify checksig",
+                "value": "285000000",
+                "attachment": {
+                    "type": "etp"
+                }
+            }
+        ],
+        "version": "1"
+    }
+}
+```
+
 ### fetch-history
 see transactions of any address.
 ```bash
