@@ -2,10 +2,7 @@
 
 *please replace '$some' with your own parameter as below.*
 
-**all Json-rpc call access localhost:port which is '127.0.0.1:8820'** with HTTP-POST method.
-
-There as some source codes instance: <https://github.com/ViewBTC/mvs-exchange-tools> (keep updating).
-Some [Documentation](http://blog.mvs.live/metaverse-setup-guide-for-service/) in Chinese.
+**all Json-rpc call POST HTTP requirest to '127.0.0.1:8820'**.
 
 if we use
 ```bash
@@ -26,6 +23,8 @@ Obviously, you should use help command for all commands.
 # see help message of this command
 ./mvs-cli help $command
 ```
+There as some source codes instance: <https://github.com/ViewBTC/mvs-exchange-tools> (keep updating).
+Some [Documentation](http://blog.mvs.live/metaverse-setup-guide-for-service/) in Chinese.
 
 # CALL LIST
 ## >>> Blocks
@@ -40,6 +39,7 @@ Obviously, you should use help command for all commands.
 MVS Accounts are based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
 
 It's unnecessary to protect a lot of your random-private-keys, only one master-key which is mnemonic for 24 words.
+**Is's very important for backup your master-key's mnemonic phrase. If you lost it, all assets gone.**
 
 ### getnewaccount:
 generate new account from MVS. Consider accountname/password as your master key's alias.
