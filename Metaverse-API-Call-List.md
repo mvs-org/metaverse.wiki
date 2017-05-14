@@ -4,6 +4,9 @@
 
 **all Json-rpc call access localhost:port which is '127.0.0.1:8820'** with HTTP-POST method.
 
+There as some source codes instance: <https://github.com/ViewBTC/mvs-exchange-tools> (keep updating).
+Some [Documentation](http://blog.mvs.live/metaverse-setup-guide-for-service/) in Chinese.
+
 if we use
 ```bash
 ./mvs-cli $command $param1 $param2
@@ -16,7 +19,7 @@ POST to http://127.0.0.1:8820/rpc
 	"params":["$param1", "$param2"]
 }
 ```
-Obviously, you can use help command for all commands.
+Obviously, you should use help command for all commands.
 ```bash
 # see all commands
 ./mvs-cli help
@@ -198,6 +201,135 @@ see balance of any address of whole network.
         "confirmed": "318060000000",
         "received": "318060000000",
         "unspent": "318060000000"
+    }
+}
+```
+
+### >>> Transaction
+
+#### fetch-history
+see transactions of any address.
+```bash
+./mvs-cli fetch-history tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp
+```
+```json
+{
+    "transfers": [
+        {
+            "received": {
+                "hash": "90085d2fbc39290220548bb2c719c1863714507395175c8ea8e622359410ac72",
+                "height": "90937",
+                "index": "0"
+            },
+            "value": "285000000"
+        },
+        {
+            "received": {
+                "hash": "b8b877f647c4394a0efca7d86b40e1c0ee04f064782b00c4008a11f5aa4d667b",
+                "height": "89822",
+                "index": "0"
+            },
+            "value": "285000000"
+        }
+    ]
+}
+```
+
+#### listtxs
+see transactions that related my account.
+```bash
+./mvs-cli listtxs -a tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp chenhao chenhao
+```
+```json
+{
+    "transactions": [
+        {
+            "hash": "b8b877f647c4394a0efca7d86b40e1c0ee04f064782b00c4008a11f5aa4d667b",
+            "height": "89822",
+            "timestamp": "1494563846",
+            "direction": "receive",
+            "inputs": [
+                {
+                    "address": ""
+                }
+            ],
+            "outputs": [
+                {
+                    "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp",
+                    "etp-value": "285000000",
+                    "attachment": {
+                        "type": "etp"
+                    }
+                }
+            ]
+        },
+        {
+            "hash": "90085d2fbc39290220548bb2c719c1863714507395175c8ea8e622359410ac72",
+            "height": "90937",
+            "timestamp": "1494603096",
+            "direction": "receive",
+            "inputs": [
+                {
+                    "address": ""
+                }
+            ],
+            "outputs": [
+                {
+                    "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp",
+                    "etp-value": "285000000",
+                    "attachment": {
+                        "type": "etp"
+                    }
+                }
+            ]
+        }
+    ]
+}
+```
+
+#### sendfrom
+This is a sample command that will send transaction specifically.
+**My change will goes to your sender address.**
+```bash
+./mvs-cli sendfrom chenhao chenhao tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ 100000000
+```
+```json
+{
+    "transaction": {
+        "hash": "deea7cb817ca27936d5c77178b6b1fffcde4ca83a5e5f6ce0d764319f756618c",
+        "inputs": [
+            {
+                "address": "tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt",
+                "previous_output": {
+                    "hash": "de4688477aaa30eb3e45f7f78561c9d306b60235749f8065b44af275eab6ec3b",
+                    "index": "1"
+                },
+                "script": "[ 3044022028d44bb4d3cc37db59aaa0415bd62e04f972dc92019531bdcae39f56f545b46e022024851d8a04125c1d20f7f8db5f45f9313e145b77aae47900a7be51624fcc75fe01 ] [ 023eae2ac21e34929345d1323f81d29668688a61aaa91527fc4f8a71ac090b72b0 ]",
+                "sequence": "4294967295"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "index": "0",
+                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
+                "script": "dup hash160 [ f009dd1d8e5fed1bf95afb7f1e208e963b6ee430 ] equalverify checksig",
+                "value": "100000000",
+                "attachment": {
+                    "type": "etp"
+                }
+            },
+            {
+                "index": "1",
+                "address": "tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt",
+                "script": "dup hash160 [ f95f5272a1d8219035fadd48c06561c56026da35 ] equalverify checksig",
+                "value": "99980000",
+                "attachment": {
+                    "type": "etp"
+                }
+            }
+        ],
+        "version": "1"
     }
 }
 ```
