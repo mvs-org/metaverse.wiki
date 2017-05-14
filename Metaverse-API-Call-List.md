@@ -23,7 +23,7 @@ POST to http://127.0.0.1:8820/rpc
 MVS Accounts are based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
 It's unnecessary to protected a lot of your random-private-keys, only one master-key which is mnemonic for 24 words.
 
-Use Command:
+#### getnewaccount:
 ```bash
 ./mvs-cli getnewaccount testaccount testaccount
 ```
