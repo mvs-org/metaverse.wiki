@@ -28,6 +28,13 @@ Obviously, you should use help command for all commands.
 ```
 
 # CALL LIST
+## >>> Blocks
+```bash
+# Inquiry the block hash, specify height
+./mvs-cli fetch-header -t  $block_height
+# Inquiry the block structure, specify block hash.
+./mvs-cli getblock  $block_hash --json=true
+```
 
 ## >>> Account
 MVS Accounts are based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
@@ -35,7 +42,7 @@ MVS Accounts are based on [Hierarchical Deterministic, BIP32](https://bitcoin.or
 It's unnecessary to protect a lot of your random-private-keys, only one master-key which is mnemonic for 24 words.
 
 ### getnewaccount:
-generate new account from MVS.
+generate new account from MVS. Consider accountname/password as your master key's alias.
 ```
 ./mvs-cli getnewaccount testaccount testaccount
 ```
@@ -81,6 +88,11 @@ Show some existed account. Please see help message for details.
         "tH51xDR4WTQvhfHD9wc393YnvkQZVMywDS"
     ]
 }
+```
+
+### changepasswd
+```bash
+./mvs-cli changepasswd testaccount testaccount -p newpassword
 ```
 
 ## >>> Address
@@ -438,3 +450,13 @@ send to multi-receivers.
     }
 }
 ```
+
+## Assets (updating)
+Assets is a token which is attached on ETP UTXO.
+
+### listassets
+### issuefrom
+### issuemore
+### issuemorefrom
+### sendasset
+### sendassetfrom
