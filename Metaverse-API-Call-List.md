@@ -1,4 +1,4 @@
-## SPECIFICATION
+# SPECIFICATION
 
 *please replace '$some' with your own parameter as below.*
 
@@ -27,14 +27,14 @@ Obviously, you should use help command for all commands.
 ./mvs-cli help $command
 ```
 
-## CALL LIST
+# CALL LIST
 
-### >>> Account
+## >>> Account
 MVS Accounts are based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
 
 It's unnecessary to protect a lot of your random-private-keys, only one master-key which is mnemonic for 24 words.
 
-#### getnewaccount:
+### getnewaccount:
 generate new account from MVS.
 ```
 ./mvs-cli getnewaccount testaccount testaccount
@@ -45,7 +45,7 @@ generate new account from MVS.
     "default-address": "tVXYCvbGxqgKFhhfBp6KpqH7wfoYvSwbPr"
 }
 ```
-#### getaccount
+### getaccount
 Show some existed account. Please see help message for details.
 ```
 ./mvs-cli getaccount testaccount testaccount trial
@@ -59,7 +59,7 @@ Show some existed account. Please see help message for details.
 }
 ```
 
-#### importaccount
+### importaccount
 ```
 ./mvs-cli importaccount -n importaccount -p importaccountpasswd -i 10 grass proud sight meat normal quarter diagram explain slush mansion dawn gravity catalog task survey kiss major brick suit tenant version symptom lecture trial
 ```
@@ -83,19 +83,19 @@ Show some existed account. Please see help message for details.
 }
 ```
 
-### >>> Address
+## >>> Address
 generate new address from specified account.
 * **main-net address begin as 'M': MSCc2y6fyu31fkX4dAwp2qsAPuurcc86rM**
 * **test-net address begin as 't': tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w**
 We show examples in testnet.
 
-#### getnewaddress
+### getnewaddress
 ```bash
 ./mvs-cli getnewaddress testaccount testaccount
 tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w
 ```
 
-#### listaddresses
+### listaddresses
 ```bash
 ./mvs-cli listaddresses testaccount testaccount
 ```
@@ -109,8 +109,8 @@ tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w
 ```
 
 
-### >>> Balances
-#### getbalance
+## >>> Balances
+### getbalance
 Show total-balance of this account.
 ```
 ./mvs-cli getbalance chenhao chenhao
@@ -124,7 +124,7 @@ Show total-balance of this account.
 }
 ```
 
-#### listbalances
+### listbalances
 list balance of each address of this account.
 ```bash
 ./mvs-cli listbalances chenhao chenhao
@@ -190,7 +190,7 @@ list balance of each address of this account.
 }
 ```
 
-#### fetch-balance
+### fetch-balance
 see balance of any address of whole network.
 ```bash
 ./mvs-cli fetch-balance tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp
@@ -206,9 +206,9 @@ see balance of any address of whole network.
 }
 ```
 
-### >>> Transaction
+## >>> Transaction
 
-#### fetch-history
+### fetch-history
 see transactions of any address.
 ```bash
 ./mvs-cli fetch-history tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp
@@ -236,7 +236,7 @@ see transactions of any address.
 }
 ```
 
-#### listtxs
+### listtxs
 see transactions that related my account.
 ```bash
 ./mvs-cli listtxs -a tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp chenhao chenhao
@@ -288,7 +288,7 @@ see transactions that related my account.
 }
 ```
 
-#### sendfrom
+### sendfrom
 This is a sample command that will send transaction specifically.
 
 **My change will goes to your sender address.**
@@ -336,7 +336,7 @@ This is a sample command that will send transaction specifically.
 }
 ```
 
-#### send
+### send
 **My change goes to one random address of my account.**
 ```bash
 ./mvs-cli send chenhao chenhao  tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ 100000000
@@ -382,7 +382,7 @@ This is a sample command that will send transaction specifically.
 }
 ```
 
-#### sendmore
+### sendmore
 send to multi-receivers.
 
 **My change goes to one random address of my account, but you can also specify a address which option --mychange.**
