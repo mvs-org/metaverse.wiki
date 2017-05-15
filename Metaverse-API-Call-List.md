@@ -2,18 +2,19 @@
 
 *please replace '$some' with your own parameter as below.*
 
-**all Json-rpc call POST HTTP requirest to '127.0.0.1:8820'**.
+**All Json-rpc call POST HTTP request to '127.0.0.1:8820'**.
 
 if we use
 ```bash
-./mvs-cli $command $param1 $param2
+./mvs-cli $command $param1 $param2 ...
 ```
 that should be equal as below in RPC-CALL case:
-POST to http://127.0.0.1:8820/rpc
+
+Build Json, then POST to 'http://127.0.0.1:8820/rpc'
 ```json
 {
 	"method":"$command",
-	"params":["$param1", "$param2"]
+	"params":["$param1", "$param2", ...]
 }
 ```
 Obviously, you should use help command for all commands.
@@ -24,7 +25,8 @@ Obviously, you should use help command for all commands.
 ./mvs-cli help $command
 ```
 There as some source codes instance: <https://github.com/ViewBTC/mvs-exchange-tools> (keep updating).
-Some [Documentation](http://blog.mvs.live/metaverse-setup-guide-for-service/) in Chinese.
+
+Some [Documentation For Server Setup](http://blog.mvs.live/metaverse-setup-guide-for-service/) in Chinese.
 
 # CALL LIST
 ## >>> Blocks
@@ -39,7 +41,8 @@ Some [Documentation](http://blog.mvs.live/metaverse-setup-guide-for-service/) in
 MVS Accounts are based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
 
 It's unnecessary to protect a lot of your random-private-keys, only one master-key which is mnemonic for 24 words.
-**Is's very important for backup your master-key's mnemonic phrase. If you lost it, all assets gone.**
+
+**It's very important for backup your master-key's mnemonic phrase. If you lost it, all assets gone.**
 
 ### getnewaccount:
 generate new account from MVS. Consider accountname/password as your master key's alias.
