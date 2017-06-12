@@ -38,11 +38,11 @@ Some [Documentation For Server Setup](http://blog.mvs.live/metaverse-setup-guide
 ```
 
 ## >>> Account
-MVS Accounts are based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
+MVS Account is based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
 
 It's unnecessary to protect a lot of your random-private-keys, only one master-key which is mnemonic for 24 words.
 
-**It's very important for backup your master-key's mnemonic phrase. If you lost it, all assets gone.**
+**It's very important to backup your master-key's mnemonic phrase. If you lost it, all assets gone.**
 
 ### getnewaccount:
 generate new account from MVS. Consider accountname/password as your master key's alias.
@@ -494,7 +494,56 @@ send to multi-receivers.
 Assets is a token which is attached on ETP UTXO.
 
 ### listassets
+list whole network assets if without specify account.
+```bash
+./mvs-cli listassets
+```
+```json
+./mvs-cli listassets
+{
+    "assets": [
+        {
+            "symbol": "YUNDAO",
+            "amount": "2000000000000",
+            "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
+            "status": "issued"
+        },
+        {
+            "symbol": "REALSTEEL",
+            "amount": "10",
+            "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
+            "status": "issued"
+        },
+        {
+            "symbol": "OTP",
+            "amount": "1",
+            "address": "tPoKZpsFWvhQVNzPtkU24Tzz2K7SJspFzF",
+            "status": "issued"
+        },
+        {
+            "symbol": "PHOENIX",
+            "amount": "9999999999999",
+            "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
+            "status": "issued"
+        },
+        {
+            "symbol": "SUMMER",
+            "amount": "2",
+            "address": "tPoKZpsFWvhQVNzPtkU24Tzz2K7SJspFzF",
+            "status": "issued"
+        },
+        {
+            "symbol": "GLORY",
+            "amount": "81",
+            "address": "tSuXGYwk5SiUE1JnidGrLeXqvzvyb2ycTD",
+            "status": "issued"
+        }
+    ]
+}
+```
+
 ### issuefrom
+
 ### issuemore
 ### issuemorefrom
 ### sendasset
