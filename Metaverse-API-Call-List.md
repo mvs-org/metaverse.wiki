@@ -541,6 +541,7 @@ list whole network assets if without specify account.
 }
 ```
 ### createasset
+Create asset at local, will be pushed to metaverse blockchain by command 'issue'.
 ```bash
 ./mvs-cli createasset chenhao1 chenhao1 -d "chenhao test" -s CHENHAO -v 10000000
 ```
@@ -557,6 +558,7 @@ list whole network assets if without specify account.
 }
 ```
 ### issue
+Publish asset to the blockchain.
 ```bash
 ./mvs-cli issue chenhao1 chenhao1 chenhao
 ```
