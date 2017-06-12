@@ -499,7 +499,6 @@ list whole network assets if without specify account.
 ./mvs-cli listassets
 ```
 ```json
-./mvs-cli listassets
 {
     "assets": [
         {
@@ -541,10 +540,157 @@ list whole network assets if without specify account.
     ]
 }
 ```
-
+### createasset
+```bash
+./mvs-cli createasset chenhao1 chenhao1 -d "chenhao test" -s CHENHAO -v 10000000
+```
+```json
+{
+    "asset": {
+        "symbol": "CHENHAO",
+        "maximum_supply": "10000000",
+        "asset_type": "0",
+        "issuer": "chenhao1",
+        "address": "",
+        "description": "chenhao test"
+    }
+}
+```
+### issue
+```bash
+./mvs-cli issue chenhao1 chenhao1 chenhao
+```
+```json
+{
+    "transaction": {
+        "hash": "e8a5a0620d2a104e390cce83764ea9e3e9c1258cdab81b765b999913e0a7cfe3",
+        "inputs": [
+            {
+                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "previous_output": {
+                    "hash": "ea001ba027fcdfed6029a73780833a770f883bb688b2fd040db4cf906c95513b",
+                    "index": "0"
+                },
+                "script": "[ 304402203bc4098be193e8671dd97d555d954f7ce11f9e807884eb9925a0bac33b5c57f002202551ed721913cc8fd2c424477728448b89b78538388e6115f02dae61c04c925801 ] [ 0382763c7270143ee1a730eb9ac482591f26a2a01ce0ac6cd13a61f199c38ad658 ]",
+                "sequence": "4294967295"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "index": "0",
+                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "script": "dup hash160 [ f9dee3d6c1934d4f1d201c222aaf0142d1277f69 ] equalverify checksig",
+                "value": "0",
+                "attachment": {
+                    "type": "asset-issue",
+                    "symbol": "CHENHAO",
+                    "quantity": "10000000",
+                    "asset_type": "0",
+                    "issuer": "chenhao1",
+                    "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                    "description": "chenhao test"
+                }
+            },
+            {
+                "index": "1",
+                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "script": "dup hash160 [ f9dee3d6c1934d4f1d201c222aaf0142d1277f69 ] equalverify checksig",
+                "value": "300000000",
+                "attachment": {
+                    "type": "etp"
+                }
+            }
+        ],
+        "version": "1"
+    }
+}
+```
 ### issuefrom
-
 ### issuemore
 ### issuemorefrom
 ### sendasset
+```bash
+./mvs-cli sendasset chenhao1 chenhao1 tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m CHENHAO 10
+```
+```json
+{
+    "transaction": {
+        "hash": "dc6ab856c95c4858d5b8a48551931b8be18b11bb908f22966af5cc4f29159a79",
+        "inputs": [
+            {
+                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "previous_output": {
+                    "hash": "e8a5a0620d2a104e390cce83764ea9e3e9c1258cdab81b765b999913e0a7cfe3",
+                    "index": "0"
+                },
+                "script": "[ 304402206cc28832a6485ee916da092794cb3d7cef797ecaae653773e38c8b60ec85c46502206c0856c529bf9947ac829a3b35f2c2ab2c4bfdc304cd511e07d69e053a93f6df01 ] [ 0382763c7270143ee1a730eb9ac482591f26a2a01ce0ac6cd13a61f199c38ad658 ]",
+                "sequence": "4294967295"
+            },
+            {
+                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "previous_output": {
+                    "hash": "e8a5a0620d2a104e390cce83764ea9e3e9c1258cdab81b765b999913e0a7cfe3",
+                    "index": "1"
+                },
+                "script": "[ 304402206ba00d64a8d95a68c9e0fe2a3a9083a9def32ceff4e2e4a5c9ee2eaa8458e65a02203b9a7972f10555a7ef5e389da51c45d3fd287ba315338c177d213abfcab4b04801 ] [ 0382763c7270143ee1a730eb9ac482591f26a2a01ce0ac6cd13a61f199c38ad658 ]",
+                "sequence": "4294967295"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "index": "0",
+                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "script": "dup hash160 [ f9dee3d6c1934d4f1d201c222aaf0142d1277f69 ] equalverify checksig",
+                "value": "0",
+                "attachment": {
+                    "type": "asset-transfer",
+                    "symbol": "CHENHAO",
+                    "quantity": "9999990"
+                }
+            },
+            {
+                "index": "1",
+                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "script": "dup hash160 [ f9dee3d6c1934d4f1d201c222aaf0142d1277f69 ] equalverify checksig",
+                "value": "299990000",
+                "attachment": {
+                    "type": "etp"
+                }
+            },
+            {
+                "index": "2",
+                "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
+                "script": "dup hash160 [ 418020a92bffb15b7c0564c43aafeea6b21b8ac8 ] equalverify checksig",
+                "value": "0",
+                "attachment": {
+                    "type": "asset-transfer",
+                    "symbol": "CHENHAO",
+                    "quantity": "10"
+                }
+            }
+        ],
+        "version": "1"
+    }
+}
+```
+
+Check balance of this asset with this account:
+```bash
+./mvs-cli listassets chenhao1 chenhao1
+```
+```json
+{
+    "assets": [
+        {
+            "symbol": "CHENHAO",
+            "amount": "10000000",
+            "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+            "status": "unspent"
+        }
+    ]
+}
+```
+
 ### sendassetfrom
