@@ -490,7 +490,7 @@ send to multi-receivers.
 }
 ```
 
->>> ## Assets (updating)
+## >>> Assets (updating)
 Assets is a token which is attached on ETP UTXO.
 
 ### listassets
