@@ -608,6 +608,22 @@ Publish asset to the blockchain.
     }
 }
 ```
+### getaddressasset
+```bash
+./mvs-cli getaddressasset chenhao chenhao tF6s6rZctjTS9ajqum6aBVMJJAEmAxRkZZ
+```
+```json
+{
+    "assets": [
+        {
+            "symbol": "REALSTEEL",
+            "maximum_supply": "3",
+            "address": "tF6s6rZctjTS9ajqum6aBVMJJAEmAxRkZZ",
+            "status": "unspent"
+        }
+    ]
+}
+```
 ### issuefrom
 ### issuemore
 ### issuemorefrom
