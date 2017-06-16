@@ -1,0 +1,11 @@
+### Menu
+* **Miscellaneous Articles**
+  * [latest-releasenotes](http://blog.mvs.live/latest-releasenotes/)
+  * [history-releasenotes](http://blog.mvs.live/history-releasenotes/)
+
+* **CALL LIST**
+  * [Blocks](https://github.com/mvs-live/metaverse/wiki/Metaverse-API-Call-List#-blocks)
+  * [Account](https://github.com/mvs-live/metaverse/wiki/Metaverse-API-Call-List#-account)
+  * [Address](https://github.com/mvs-live/metaverse/wiki/Metaverse-API-Call-List#-account)
+  * [Balance](https://github.com/mvs-live/metaverse/wiki/Metaverse-API-Call-List#-balances)
+  * [Assets](https://github.com/mvs-live/metaverse/wiki/Metaverse-API-Call-List#-assets-updating)
