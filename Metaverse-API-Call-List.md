@@ -673,34 +673,32 @@ non-account command.
     ]
 }
 ```
-### issuefrom
-
 
 ### sendasset
 ```bash
-./mvs-cli sendasset chenhao1 chenhao1 tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m CHENHAO.T5 10
+./mvs-cli sendasset chenhao chenhao tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m CHENHAO.T6 10
 ```
 ```json
 {
     "transaction": {
-        "hash": "99e941461fe115310115e61513999d8ef2379b47616cfe9c07534509e75027db",
+        "hash": "71385ffe6d878fc586def553ceb6c9ae65e868289525f7133630d80dbe1e60e4",
         "inputs": [
             {
                 "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
                 "previous_output": {
-                    "hash": "1aa5782462486c07c5cee3cbb7626c9f83a521ed14a9ae525a63b1a03088988a",
+                    "hash": "487feae9ba68ca4e915a475d909442b427bae401eeb5d6cdd51a30a0c3e05253",
                     "index": "0"
                 },
-                "script": "[ 3045022100e6fb3df2066234bf6adde83fd619b551faf5e0af1a980f1ecb883639f59a9f0c02201a3927275fd36f569b3de34b93c53aaa3f86e9abf765edecac4f5249717722ab01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
+                "script": "[ 3045022100f9b23047e684a82f62a01563c91fa323ebf76e0dc66f838d77a5cf2887cb900502205e389d54e4d4d38f226461b07edf3479777915ca9cb1841010e6133e3f6c1f1b01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
                 "sequence": "4294967295"
             },
             {
-                "address": "tNUL6KNSm43XoZrcUzY3wfKMGqgxvzKTXx",
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
                 "previous_output": {
-                    "hash": "5a226967dd1a46030b048def21c61d609e62fc34d495ef7cf8162111790308eb",
-                    "index": "2"
+                    "hash": "679d25fc97797e37da5f58a624399c61c77db39662b375a2f2b2a6e277c9106a",
+                    "index": "0"
                 },
-                "script": "[ 3045022100cdb9d609eb4a251de2801c8bf6cd725ebc851865cb6132c258cfce3a164f96c2022047201cc7ebfd667a2aba12ed2eb0cadecf3f7ea2d1f18fba3eeb396783c57eb701 ] [ 032264f3409f54a324829beaea6eb3d7cb9a47bc21d8f06b3a7f78722e464732aa ]",
+                "script": "[ 30450221009917ef5e7807ba5f55fdc084792fbf967b83d079994afbdb4caf33fb7c069a4202200826d61e42eb189a592d909840f269d03fc1965484feb2aea3f00f00874af3cf01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
                 "sequence": "4294967295"
             }
         ],
@@ -713,7 +711,7 @@ non-account command.
                 "value": "0",
                 "attachment": {
                     "type": "asset-transfer",
-                    "symbol": "CHENHAO.T5",
+                    "symbol": "CHENHAO.T6",
                     "quantity": "10"
                 }
             },
@@ -733,8 +731,8 @@ non-account command.
                 "value": "0",
                 "attachment": {
                     "type": "asset-transfer",
-                    "symbol": "CHENHAO.T5",
-                    "quantity": "9999989976999990"
+                    "symbol": "CHENHAO.T6",
+                    "quantity": "9999990"
                 }
             }
         ],
@@ -751,8 +749,14 @@ Check balance of this asset with this account:
 {
     "assets": [
         {
+            "symbol": "CHENHAO.T6",
+            "quantity": "9999990",
+            "decimal_number": "0",
+            "status": "unspent"
+        },
+        {
             "symbol": "CHENHAO.T5",
-            "quantity": "9999989977000000",
+            "quantity": "9999989976999990",
             "decimal_number": "8",
             "status": "unspent"
         },
@@ -772,4 +776,5 @@ Check balance of this asset with this account:
 }
 ```
 
+### issuefrom
 ### sendassetfrom
