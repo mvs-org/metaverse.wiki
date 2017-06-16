@@ -1,5 +1,5 @@
 ### Menu
-* **Miscellaneous Articles**
+* **Metaverse Wallet Releasenotes**
   * [latest-releasenotes](http://blog.mvs.live/latest-releasenotes/)
   * [history-releasenotes](http://blog.mvs.live/history-releasenotes/)
 
