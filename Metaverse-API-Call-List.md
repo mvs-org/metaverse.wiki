@@ -502,44 +502,57 @@ list whole network assets if without specify account.
 {
     "assets": [
         {
-            "symbol": "YUNDAO",
-            "amount": "2000000000000",
-            "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
-            "status": "issued"
-        },
-        {
-            "symbol": "REALSTEEL",
-            "amount": "10",
-            "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
-            "status": "issued"
-        },
-        {
-            "symbol": "OTP",
-            "amount": "1",
-            "address": "tPoKZpsFWvhQVNzPtkU24Tzz2K7SJspFzF",
-            "status": "issued"
-        },
-        {
-            "symbol": "PHOENIX",
-            "amount": "9999999999999",
-            "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
-            "status": "issued"
-        },
-        {
-            "symbol": "SUMMER",
-            "amount": "2",
-            "address": "tPoKZpsFWvhQVNzPtkU24Tzz2K7SJspFzF",
-            "status": "issued"
-        },
-        {
             "symbol": "GLORY",
-            "amount": "81",
+            "maximum_supply": "81",
+            "decimal_number": "0",
+            "issuer": "jym",
             "address": "tSuXGYwk5SiUE1JnidGrLeXqvzvyb2ycTD",
-            "status": "issued"
+            "description": "9*9",
+            "status": "issued",
+            "height": "929"
+        },
+        {
+            "symbol": "LCN",
+            "maximum_supply": "100000000",
+            "decimal_number": "0",
+            "issuer": "leo",
+            "address": "tASg3uES813NkxpT6VxNBe6ZpVzTCTswdK",
+            "description": "LEO COIN",
+            "status": "issued",
+            "height": "9120"
         }
     ]
 }
 ```
+### getaccountasset
+```bash
+./mvs-cli getaccountasset
+```
+```json
+{
+    "assets": [
+        {
+            "symbol": "CHENHAO.T5",
+            "quantity": "9999989976999990",
+            "decimal_number": "8",
+            "status": "unspent"
+        },
+        {
+            "symbol": "BTC.SUN",
+            "quantity": "11",
+            "decimal_number": "10",
+            "status": "unspent"
+        },
+        {
+            "symbol": "REALSTEEL",
+            "quantity": "2",
+            "decimal_number": "0",
+            "status": "unspent"
+        }
+    ]
+}
+```
+
 ### createasset
 Create asset at local, will be pushed to metaverse blockchain by command 'issue'.
 ```bash
@@ -548,32 +561,59 @@ Create asset at local, will be pushed to metaverse blockchain by command 'issue'
 ```json
 {
     "asset": {
-        "symbol": "CHENHAO",
-        "maximum_supply": "10000000",
-        "asset_type": "0",
-        "issuer": "chenhao1",
+        "symbol": "CHENHAO.T6",
+        "maximum-supply": "10000000",
+        "decimal_number": "0",
+        "issuer": "chenhao",
         "address": "",
-        "description": "chenhao test"
+        "description": "chenhao test6"
     }
 }
 ```
 ### issue
 Publish asset to the blockchain.
 ```bash
-./mvs-cli issue chenhao1 chenhao1 chenhao
+./mvs-cli issue chenhao chenhao CHENHAO.T6
 ```
 ```json
 {
     "transaction": {
-        "hash": "e8a5a0620d2a104e390cce83764ea9e3e9c1258cdab81b765b999913e0a7cfe3",
+        "hash": "679d25fc97797e37da5f58a624399c61c77db39662b375a2f2b2a6e277c9106a",
         "inputs": [
             {
-                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
                 "previous_output": {
-                    "hash": "ea001ba027fcdfed6029a73780833a770f883bb688b2fd040db4cf906c95513b",
+                    "hash": "d7a02a444efa18886d3eb4c1690ba30ba8d3ada21e9f98861ad7d051bc6c882f",
                     "index": "0"
                 },
-                "script": "[ 304402203bc4098be193e8671dd97d555d954f7ce11f9e807884eb9925a0bac33b5c57f002202551ed721913cc8fd2c424477728448b89b78538388e6115f02dae61c04c925801 ] [ 0382763c7270143ee1a730eb9ac482591f26a2a01ce0ac6cd13a61f199c38ad658 ]",
+                "script": "[ 304402204164ff4e70febab54acdada9b53f097455f4888aa202a083818b5433783a06c102204b7da7f3e99d0b6681a5b0f6412f29d1a3653441e0f23b3eb1293363102155bb01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
+                "sequence": "4294967295"
+            },
+            {
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
+                "previous_output": {
+                    "hash": "868ed1eabb458358544d6466f45e7d340e0dd0bf733af43fcc25720c4c8aad62",
+                    "index": "0"
+                },
+                "script": "[ 304402201d209a3941d9564ae76370d168ac875e1eb09f98a53c69dd222a2137794e36c60220746e5d51e40d63279a59bab6d1143a0529b3906509907f1f32f44e67258f739201 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
+                "sequence": "4294967295"
+            },
+            {
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
+                "previous_output": {
+                    "hash": "a755818c754fdcfc17948ac3ec4aae72f058f7d17f185433620388dd6fed1d0b",
+                    "index": "0"
+                },
+                "script": "[ 30450221008e61b5cede1b4a17c9a1265cb3b3cd7c5eccd67f87f2961caca526544a460367022078a95d929bc3893bbeb06d8cd61d139859066785bae50fc1e7f6bb381d41ccb101 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
+                "sequence": "4294967295"
+            },
+            {
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
+                "previous_output": {
+                    "hash": "7ebca3c84a7c25ca0c97accda3b369d63415520905a95a493223323517bba91d",
+                    "index": "0"
+                },
+                "script": "[ 3045022100d0828ea5ef5896bcdd8d07bb77d37debbbd840fa84eb51a00a1c70aca4dbf5bf022021282ee544625585578c44b2e992ade8ef56b4bdfa8cf9023666b506e5ed8d0f01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
                 "sequence": "4294967295"
             }
         ],
@@ -581,77 +621,86 @@ Publish asset to the blockchain.
         "outputs": [
             {
                 "index": "0",
-                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
-                "script": "dup hash160 [ f9dee3d6c1934d4f1d201c222aaf0142d1277f69 ] equalverify checksig",
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
+                "script": "dup hash160 [ 451defdf3adbac10ac55e611048649fc832797de ] equalverify checksig",
                 "value": "0",
                 "attachment": {
                     "type": "asset-issue",
-                    "symbol": "CHENHAO",
+                    "symbol": "CHENHAO.T6",
                     "quantity": "10000000",
-                    "asset_type": "0",
-                    "issuer": "chenhao1",
-                    "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
-                    "description": "chenhao test"
+                    "decimal_number": "0",
+                    "issuer": "chenhao",
+                    "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
+                    "description": "chenhao test6"
                 }
             },
             {
                 "index": "1",
-                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
-                "script": "dup hash160 [ f9dee3d6c1934d4f1d201c222aaf0142d1277f69 ] equalverify checksig",
-                "value": "300000000",
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
+                "script": "dup hash160 [ 451defdf3adbac10ac55e611048649fc832797de ] equalverify checksig",
+                "value": "200000000",
                 "attachment": {
                     "type": "etp"
                 }
             }
         ],
-        "version": "1"
+        "version": "2"
     }
 }
 ```
 ### getaddressasset
+non-account command.
 ```bash
-./mvs-cli getaddressasset chenhao chenhao tF6s6rZctjTS9ajqum6aBVMJJAEmAxRkZZ
+./mvs-cli getaddressasset tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4 
 ```
 ```json
 {
     "assets": [
         {
-            "symbol": "REALSTEEL",
-            "maximum_supply": "3",
-            "address": "tF6s6rZctjTS9ajqum6aBVMJJAEmAxRkZZ",
+            "symbol": "CHENHAO.T5",
+            "quantity": "9999989976999990",
+            "decimal_number": "8",
+            "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
+            "status": "unspent"
+        },
+        {
+            "symbol": "CHENHAO.T6",
+            "quantity": "10000000",
+            "decimal_number": "0",
+            "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
             "status": "unspent"
         }
     ]
 }
 ```
 ### issuefrom
-### issuemore
-### issuemorefrom
+
+
 ### sendasset
 ```bash
-./mvs-cli sendasset chenhao1 chenhao1 tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m CHENHAO 10
+./mvs-cli sendasset chenhao1 chenhao1 tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m CHENHAO.T5 10
 ```
 ```json
 {
     "transaction": {
-        "hash": "dc6ab856c95c4858d5b8a48551931b8be18b11bb908f22966af5cc4f29159a79",
+        "hash": "99e941461fe115310115e61513999d8ef2379b47616cfe9c07534509e75027db",
         "inputs": [
             {
-                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
                 "previous_output": {
-                    "hash": "e8a5a0620d2a104e390cce83764ea9e3e9c1258cdab81b765b999913e0a7cfe3",
+                    "hash": "1aa5782462486c07c5cee3cbb7626c9f83a521ed14a9ae525a63b1a03088988a",
                     "index": "0"
                 },
-                "script": "[ 304402206cc28832a6485ee916da092794cb3d7cef797ecaae653773e38c8b60ec85c46502206c0856c529bf9947ac829a3b35f2c2ab2c4bfdc304cd511e07d69e053a93f6df01 ] [ 0382763c7270143ee1a730eb9ac482591f26a2a01ce0ac6cd13a61f199c38ad658 ]",
+                "script": "[ 3045022100e6fb3df2066234bf6adde83fd619b551faf5e0af1a980f1ecb883639f59a9f0c02201a3927275fd36f569b3de34b93c53aaa3f86e9abf765edecac4f5249717722ab01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
                 "sequence": "4294967295"
             },
             {
-                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+                "address": "tNUL6KNSm43XoZrcUzY3wfKMGqgxvzKTXx",
                 "previous_output": {
-                    "hash": "e8a5a0620d2a104e390cce83764ea9e3e9c1258cdab81b765b999913e0a7cfe3",
-                    "index": "1"
+                    "hash": "5a226967dd1a46030b048def21c61d609e62fc34d495ef7cf8162111790308eb",
+                    "index": "2"
                 },
-                "script": "[ 304402206ba00d64a8d95a68c9e0fe2a3a9083a9def32ceff4e2e4a5c9ee2eaa8458e65a02203b9a7972f10555a7ef5e389da51c45d3fd287ba315338c177d213abfcab4b04801 ] [ 0382763c7270143ee1a730eb9ac482591f26a2a01ce0ac6cd13a61f199c38ad658 ]",
+                "script": "[ 3045022100cdb9d609eb4a251de2801c8bf6cd725ebc851865cb6132c258cfce3a164f96c2022047201cc7ebfd667a2aba12ed2eb0cadecf3f7ea2d1f18fba3eeb396783c57eb701 ] [ 032264f3409f54a324829beaea6eb3d7cb9a47bc21d8f06b3a7f78722e464732aa ]",
                 "sequence": "4294967295"
             }
         ],
@@ -659,19 +708,19 @@ Publish asset to the blockchain.
         "outputs": [
             {
                 "index": "0",
-                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
-                "script": "dup hash160 [ f9dee3d6c1934d4f1d201c222aaf0142d1277f69 ] equalverify checksig",
+                "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
+                "script": "dup hash160 [ 418020a92bffb15b7c0564c43aafeea6b21b8ac8 ] equalverify checksig",
                 "value": "0",
                 "attachment": {
                     "type": "asset-transfer",
-                    "symbol": "CHENHAO",
-                    "quantity": "9999990"
+                    "symbol": "CHENHAO.T5",
+                    "quantity": "10"
                 }
             },
             {
                 "index": "1",
-                "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
-                "script": "dup hash160 [ f9dee3d6c1934d4f1d201c222aaf0142d1277f69 ] equalverify checksig",
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
+                "script": "dup hash160 [ 451defdf3adbac10ac55e611048649fc832797de ] equalverify checksig",
                 "value": "299990000",
                 "attachment": {
                     "type": "etp"
@@ -679,32 +728,44 @@ Publish asset to the blockchain.
             },
             {
                 "index": "2",
-                "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
-                "script": "dup hash160 [ 418020a92bffb15b7c0564c43aafeea6b21b8ac8 ] equalverify checksig",
+                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
+                "script": "dup hash160 [ 451defdf3adbac10ac55e611048649fc832797de ] equalverify checksig",
                 "value": "0",
                 "attachment": {
                     "type": "asset-transfer",
-                    "symbol": "CHENHAO",
-                    "quantity": "10"
+                    "symbol": "CHENHAO.T5",
+                    "quantity": "9999989976999990"
                 }
             }
         ],
-        "version": "1"
+        "version": "2"
     }
 }
 ```
 
 Check balance of this asset with this account:
 ```bash
-./mvs-cli listassets chenhao1 chenhao1
+./mvs-cli listassets chenhao chenhao
 ```
 ```json
 {
     "assets": [
         {
-            "symbol": "CHENHAO",
-            "amount": "10000000",
-            "address": "tVhoKE39Z1no59H3hZ8cEoQ1H5z8d7PFgR",
+            "symbol": "CHENHAO.T5",
+            "quantity": "9999989977000000",
+            "decimal_number": "8",
+            "status": "unspent"
+        },
+        {
+            "symbol": "BTC.SUN",
+            "quantity": "11",
+            "decimal_number": "10",
+            "status": "unspent"
+        },
+        {
+            "symbol": "REALSTEEL",
+            "quantity": "2",
+            "decimal_number": "0",
             "status": "unspent"
         }
     ]
