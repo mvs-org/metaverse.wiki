@@ -526,7 +526,7 @@ list whole network assets if without specify account.
 ```
 ### getaccountasset
 ```bash
-./mvs-cli getaccountasset
+./mvs-cli getaccountasset chenhao chenhao
 ```
 ```json
 {
@@ -556,7 +556,7 @@ list whole network assets if without specify account.
 ### createasset
 Create asset at local, will be pushed to metaverse blockchain by command 'issue'.
 ```bash
-./mvs-cli createasset chenhao1 chenhao1 -d "chenhao test" -s CHENHAO -v 10000000
+./mvs-cli createasset chenhao chenhao -d "chenhao test6" -s CHENHAO.T6 -v 10000000 -n 0
 ```
 ```json
 {
