@@ -55,4 +55,4 @@ Both Rest-API and Json-RPC get error will response this json format:
 }
 ```
 
-See [JSON-RPC CALL LIST](https://github.com/mvs-live/metaverse/wiki/Metaverse-API-Call-List), or see aslo: [metaverse api documents](http://mvs.live/api-list/).(updating)
+See [JSON-RPC CALL LIST](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List).
