@@ -1,6 +1,6 @@
 # Metaverse Json-RPC Call List
 ## Overview
-Metaverse support all [Libbbitcoin original commands](https://github.com/libbitcoin/libbitcoin-explorer/wiki).
+Metaverse commands are inherited from [Libbbitcoin original commands](https://github.com/libbitcoin/libbitcoin-explorer/wiki).
 
 Examples: 
 * "seed" to genarate one random number
