@@ -11,4 +11,4 @@
   * [Assets](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-assets-updating)
 
 * **Code Guide**
-* [Style-Guide](https://github.com/mvs-org/metaverse/wiki/Style-Guide)
+  * [Style-Guide](https://github.com/mvs-org/metaverse/wiki/Style-Guide)
