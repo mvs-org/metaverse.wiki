@@ -12,5 +12,5 @@ You can consider that MVS is a leight HTTP-Proxy which integrated MVS blockchain
 All MVS services (Oracles/DigitalAssets) run in your local hosts, **does not a remote server**.
 
 ## For Developers
-* see [Metaverse API Call Usage](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-Usage).
+* see [Metaverse Developers Guide](https://github.com/mvs-org/dev-docs).
 * see [Metaverse API Call List](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List).
