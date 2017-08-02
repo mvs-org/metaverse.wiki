@@ -778,3 +778,67 @@ Check balance of this asset with this account:
 
 ### issuefrom
 ### sendassetfrom
+```bash
+./mvs-cli sendassetfrom mvs_test1 123456 t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N tCYBVEZPvRcPfiTGycY161kssPamedUDTR WANDASHEN1 10
+```
+```json
+{
+    "transaction": {
+        "hash": "370a1d2b6e92eeaaa24750208bd8eba2cb73120ae300469872b326457ccfaa20",
+        "inputs": [
+            {
+                "address": "t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N",
+                "previous_output": {
+                    "hash": "af734e17fc4beecdc31ab037948946700769e2c9678ff592ec3e87db7e5cd415",
+                    "index": "1"
+                },
+                "script": "[ 3045022100a787741a729b331c15a071d8595205db6eaa8fcef87e0b82ae2d35c8e566c138022068176587307a6e8a4aa7f30bc2a52b7fcccfc80315e95b9b112f79a4d1b58b4001 ] [ 03553cdc1bd80ec14f91e5c50e8e0ed92e421c828786dd1f9c5021f3a22096eeee ]",
+                "sequence": "4294967295"
+            },
+            {
+                "address": "t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N",
+                "previous_output": {
+                    "hash": "21586c36cd20d33671a494ed71de5d603c11d23d0c349f8c18427f0cb1439836",
+                    "index": "0"
+                },
+                "script": "[ 30440220665b15a7d5a330ca8502b17cfb1fa3f4de5489b27f577c654aa13a72d5612e8402203202cc1dae832a5d1e8722bdd3cbdade01e73b4be0b710c4b5625d326739272701 ] [ 03553cdc1bd80ec14f91e5c50e8e0ed92e421c828786dd1f9c5021f3a22096eeee ]",
+                "sequence": "4294967295"
+            }
+        ],
+        "lock_time": "0",
+        "outputs": [
+            {
+                "index": "0",
+                "address": "tCYBVEZPvRcPfiTGycY161kssPamedUDTR",
+                "script": "dup hash160 [ 3d9319ccd7f58814ae674501e9c861407fc7e803 ] equalverify checksig",
+                "value": "0",
+                "attachment": {
+                    "type": "asset-transfer",
+                    "symbol": "WANDASHEN1",
+                    "quantity": "10"
+                }
+            },
+            {
+                "index": "1",
+                "address": "t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N",
+                "script": "dup hash160 [ 08694acb45263f8b38ebdb28b42aba982bb1ce3a ] equalverify checksig",
+                "value": "229960000",
+                "attachment": {
+                    "type": "etp"
+                }
+            },
+            {
+                "index": "2",
+                "address": "t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N",
+                "script": "dup hash160 [ 08694acb45263f8b38ebdb28b42aba982bb1ce3a ] equalverify checksig",
+                "value": "0",
+                "attachment": {
+                    "type": "asset-transfer",
+                    "symbol": "WANDASHEN1",
+                    "quantity": "2290"
+                }
+            }
+        ],
+        "version": "2"
+    }
+}
