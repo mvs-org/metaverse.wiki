@@ -33,7 +33,7 @@ Some [Documentation For Server Setup](http://blog.mvs.live/metaverse-setup-guide
 ```bash
 # Inquiry the block hash, specify height
 ./mvs-cli fetch-header -t  $block_height
-# Inquiry the block structure, specify block hash.
+# Inquiry the block structure, specify block header and block data.
 ./mvs-cli getblock  $block_hash --json=true
 ```
 
@@ -288,7 +288,7 @@ see transactions of any address.
 ```
 
 ### listtxs
-see transactions that related my account.
+see transactions that related my account.Old version wallet has no transaction history paging fuction.
 ```bash
 ./mvs-cli listtxs -a tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp chenhao chenhao
 ```
@@ -338,6 +338,68 @@ see transactions that related my account.
     ]
 }
 ```
+Version 0.7.0 wallet has transactions paging fuction
+```bash
+./mvs-cli listtxs -a tDm2xzMJQPWeCEoRVCwMEezfyRZTQW7VSu test4 123456 -i 1 -l 2
+```
+
+```json
+{
+    "total_page": "1498",
+    "current_page": "1",
+    "transaction_count": "2",
+    "transactions": [
+        {
+            "hash": "7642013435f7eb86579f16ecf26f73740a28be3320928e207a60246a553c45a9",
+            "height": "160152",
+            "timestamp": "1504781975",
+            "direction": "receive",
+            "inputs": [
+                {
+                    "address": "",
+                    "script": "[ 03987102 ]"
+                }
+            ],
+            "outputs": [
+                {
+                    "own": "true",
+                    "address": "tDm2xzMJQPWeCEoRVCwMEezfyRZTQW7VSu",
+                    "script": "dup hash160 [ 4af9854d20c06026e7c86cb94ae009da17f58e5b ] equalverify checksig",
+                    "etp-value": "257212499",
+                    "attachment": {
+                        "type": "etp"
+                    }
+                }
+            ]
+        },
+        {
+            "hash": "57619fde7971c636ebabbfbddc701040003c15569b4bba09e0ba9ea2e34e2f4d",
+            "height": "160151",
+            "timestamp": "1504781972",
+            "direction": "receive",
+            "inputs": [
+                {
+                    "address": "",
+                    "script": "[ 03977102 ]"
+                }
+            ],
+            "outputs": [
+                {
+                    "own": "true",
+                    "address": "tDm2xzMJQPWeCEoRVCwMEezfyRZTQW7VSu",
+                    "script": "dup hash160 [ 4af9854d20c06026e7c86cb94ae009da17f58e5b ] equalverify checksig",
+                    "etp-value": "257212499",
+                    "attachment": {
+                        "type": "etp"
+                    }
+                }
+            ]
+        }
+    ]
+}
+
+```
+
 
 ### sendfrom
 This is a sample command that will send transaction specifically.
@@ -524,7 +586,8 @@ list whole network assets if without specify account.
     ]
 }
 ```
-### getaccountasset
+### getaccountasset 
+Old version
 ```bash
 ./mvs-cli getaccountasset chenhao chenhao
 ```
@@ -548,6 +611,31 @@ list whole network assets if without specify account.
             "quantity": "2",
             "decimal_number": "0",
             "status": "unspent"
+        }
+    ]
+}
+```
+
+Version 0.7.0
+```bash
+./mvs-cli getaccountasset chenhao chenhao
+```
+```json
+./mvs-cli getaccountasset test4 123456
+{
+    "assets": [
+        {
+            "symbol": "SUN",
+            "address": "tDm2xzMJQPWeCEoRVCwMEezfyRZTQW7VSu",
+            "quantity": "1000",
+            "status": "unspent"
+        },
+        {
+            "symbol": "SUN",
+            "address": "",
+            "quantity": "1000",
+            "decimal_number": "1",
+            "status": "unissued"
         }
     ]
 }
