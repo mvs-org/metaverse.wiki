@@ -24,7 +24,7 @@ Obviously, you should use help command for all commands.
 # see help message of this command
 ./mvs-cli help $command
 ```
-There as some source codes instance: <https://github.com/ViewBTC/mvs-exchange-tools> (keep updating).
+Check here for the instance of source codes: <https://github.com/ViewBTC/mvs-exchange-tools> (keep updating).
 
 Some [Documentation For Server Setup](http://blog.mvs.live/metaverse-setup-guide-for-service/) in Chinese.
 
@@ -40,9 +40,9 @@ Some [Documentation For Server Setup](http://blog.mvs.live/metaverse-setup-guide
 ## >>> Account
 MVS Account is based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
 
-It's unnecessary to protect a lot of your random-private-keys, only one master-key which is mnemonic for 24 words.
+It's unnecessary to reserve your random-private-keys, only one master-key that is mnemonic for 24 words needs to be backed up.
 
-**It's very important to backup your master-key's mnemonic phrase. If you lost it, all assets gone.**
+**It's extremely crucial and important to backup your master-key's mnemonic phrase. If you ever lose it, all assets will be gone.**
 
 ### getnewaccount:
 generate new account from MVS. Consider accountname/password as your master key's alias.
@@ -556,7 +556,7 @@ send to multi-receivers.
 Assets is a token which is attached on ETP UTXO.
 
 ### listassets
-list whole network assets if without specify account.
+list entire network assets if without specify account.
 ```bash
 ./mvs-cli listassets
 ```
