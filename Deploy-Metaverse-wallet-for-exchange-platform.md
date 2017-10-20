@@ -1,8 +1,8 @@
 ## Frequently-Used Documents
 
-* White-paper: <http://newmetaverse.org/white-paper/Metaverse-white-paper-v2.1-EN.pdf>
-* Digital-Identity-White-paper: <http://newmetaverse.org/white-paper/Metaverse-digital-identity-white-paper-v1.0-EN.pdf>
-* API-CALL-LIST: <https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List>
+* [White-paper](http://newmetaverse.org/white-paper/Metaverse-white-paper-v2.1-EN.pdf)
+* [Digital-Identity-White-paper](http://newmetaverse.org/white-paper/Metaverse-digital-identity-white-paper-v1.0-EN.pdf)
+* [API-Call-List](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List)
 
 ## Standard Procedure
 1. Deploy a Metaverse node on a Linux server. Download [Metaverse Wallet Download]([https://mvs.org/#download)
