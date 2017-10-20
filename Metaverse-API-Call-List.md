@@ -58,30 +58,6 @@ generate new account from MVS. Consider accountname/password as your master key'
     "default-address": "tVXYCvbGxqgKFhhfBp6KpqH7wfoYvSwbPr"
 }
 ```
-### exportaccountasfile
-storage account information as a encryption file in default path:  ~/.metaverse
-```
-./mvs-cli exportaccountasfile chenhao1 chenhao1 fresh
-```
-```json
-{
-    "result": "success"
-}
-```
-
-### getaccount
-Show some existed account. Please see help message for details.
-```
-./mvs-cli getaccount testaccount testaccount trial
-```
-```json
-{
-    "name": "testaccount",
-    "mnemonic-key": "grass proud sight meat normal quarter diagram explain slush mansion dawn gravity catalog task survey kiss major brick suit tenant version symptom lecture trial",
-    "address-count": "1",
-    "user-status": "2"
-}
-```
 
 ### getaccount
 Show some existed account. Please see help message for details.
