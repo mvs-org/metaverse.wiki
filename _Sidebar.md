@@ -1,4 +1,5 @@
 ### Menu
+* **[Documents for exchange platform](https://github.com/mvs-org/metaverse/wiki/Deploy-Metaverse-wallet-for-exchange-platform)**
 * **Metaverse Wallet Releasenotes**
   * [latest-releasenotes](http://blog.mvs.live/latest-releasenotes/)
   * [history-releasenotes](http://blog.mvs.live/history-releasenotes/)
