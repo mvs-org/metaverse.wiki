@@ -35,6 +35,9 @@ Some [Documentation For Server Setup](http://blog.mvs.live/metaverse-setup-guide
 ./mvs-cli fetch-header -t  $block_height
 # Inquiry the block structure, specify block header and block data.
 ./mvs-cli getblock  $block_hash --json=true
+# Inquiry the block structure, specify block header and block data.
+./mvs-cli getbestblockhash
+./mvs-cli getbestblockheader
 ```
 
 ## >>> Account
@@ -55,6 +58,31 @@ generate new account from MVS. Consider accountname/password as your master key'
     "default-address": "tVXYCvbGxqgKFhhfBp6KpqH7wfoYvSwbPr"
 }
 ```
+### exportaccountasfile
+storage account information as a encryption file in default path:  ~/.metaverse
+```
+./mvs-cli exportaccountasfile chenhao1 chenhao1 fresh
+```
+```json
+{
+    "result": "success"
+}
+```
+
+### getaccount
+Show some existed account. Please see help message for details.
+```
+./mvs-cli getaccount testaccount testaccount trial
+```
+```json
+{
+    "name": "testaccount",
+    "mnemonic-key": "grass proud sight meat normal quarter diagram explain slush mansion dawn gravity catalog task survey kiss major brick suit tenant version symptom lecture trial",
+    "address-count": "1",
+    "user-status": "2"
+}
+```
+
 ### getaccount
 Show some existed account. Please see help message for details.
 ```
@@ -102,12 +130,18 @@ Show some existed account. Please see help message for details.
 generate new address from specified account.
 * **main-net address begin as 'M': MSCc2y6fyu31fkX4dAwp2qsAPuurcc86rM**
 * **test-net address begin as 't': tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w**
-We show examples in testnet.
+
+We show examples here with testnet address.
 
 ### getnewaddress
 ```bash
-./mvs-cli getnewaddress testaccount testaccount
-tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w
+./mvs-cli getnewaddress -n 2 testaccount testaccount
+{
+    "addresses": [
+        "tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w",
+        "tVXYCvbGxqgKFhhfBp6KpqH7wfoYvSwbPr"
+    ]
+}
 ```
 
 ### listaddresses
@@ -125,6 +159,28 @@ tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w
 
 
 ## >>> Balances
+We display amount with integer bits in metaverse command-line/RPC call case.
+
+Example:
+ETP bits (8 times 0)
+```
+{
+    "total-confirmed": "200000001", // 2.0000001 ETP
+    "total-received": "1000000000", // 10 ETP
+    "total-unspent": "112345678", // 1.12345678 ETP
+    "total-frozen": "0"
+}
+```
+MVS.ZDC bits (6 times 0)
+```
+{
+    "total-confirmed": "200000001", // 200.000001 MVS.ZDC
+    "total-received": "1000000000", // 1000 MVS.ZDC
+    "total-unspent": "112345678", // 112.345678 MVS.ZD
+    "total-frozen": "0"
+}
+```
+
 ### getbalance
 Show total-balance of this account.
 ```
@@ -223,10 +279,10 @@ see balance of any address of whole network.
 
 ## >>> Transaction
 
-### fetch-tx
+### fetch-tx/gettransaction 
 see transaction of specified hash.
 ```bash
-./mvs-cli fetch-tx 90085d2fbc39290220548bb2c719c1863714507395175c8ea8e622359410ac72
+./mvs-cli fetch-tx/gettransaction 6f2ee246af04f226dbf598749db885e44830eac61f065069dfd8d790fc58d7c0
 ```
 ```json
 {
