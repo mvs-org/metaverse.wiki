@@ -1,66 +1,77 @@
 ## Frequently-Used Documents
 
-* <http://newmetaverse.org/white-paper/Metaverse-white-paper-v2.1-EN.pdf>
+* White-paper: <http://newmetaverse.org/white-paper/Metaverse-white-paper-v2.1-EN.pdf>
+* Digital-Identity-White-paper: <http://newmetaverse.org/white-paper/Metaverse-digital-identity-white-paper-v1.0-EN.pdf>
+* API-CALL-LIST: <https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List>
 
 ## Standard Procedure
-* Deploy a Metaverse node on a Linux server. Download [https://mvs.org/#download Metaverse Wallet]
-* Do the following steps using mvs-cli commands
-1. Create a account in wallet
-2. Generate addresses in batch
-* Import Metaverse ETP addresses to the database
-1. Import Metaverse ETP addresses into the database of the exchange
-2. Assign the addresses to the users when the users deposit
-* Develop programs to fulfil the following functions:
-1. Monitor new blocks through the API of the wallet (getblock method)
-2. User imformation based depositing
-3. Save the trading records related to the exchange
-* Other standard operations to connect to the website of the exchange
+1. Deploy a Metaverse node on a Linux server. Download [Metaverse Wallet Download]([https://mvs.org/#download)
+2. Do the following steps using mvs-cli commands
+```
+a. Create a account in wallet
+b. Generate addresses in batch
+```
+3. Import Metaverse ETP addresses to the database
+```
+a. Import Metaverse ETP addresses into the database of the exchange
+b. Assign the addresses to the users when the users deposit
+```
+4. Develop programs to fulfil the following functions:
+```
+a. Monitor new blocks through the API of the wallet (getblock method)
+b. User imformation based depositing
+c. Save the trading records related to the exchange
+```
+*Other standard operations to connect to the website of the exchange*
 
 ## A Brief Introduction of Metaverse(MVS) wallet
 
 MVS wallet consist of 'mvsd' and 'mvs-cli';
 
 mvs-cli is a command-line client (wallet) for developers. Developers have two ways to interact with it:
-*Using the CLI (command-line interface) commands. For example, you can create an account, generate addresses, etc. 
+Using the CLI (command-line interface) commands. For example, you can create an account, generate addresses, etc. 
+
 mvsd is the core wallet program which provide Remote Procedure Call (RPC), port defaluts to 8820. For example, you can transfer to the designated address, acquire the block information of the designated height, acquire the information of the designated trade, etc. 
 
 1. Every MVS node optionally provides an API to retrieve blockchain data from the nodes. This facilitates the development of blockchain applications. The interfaces are provided through (JSON-RPC)[http://www.jsonrpc.org/specification].
 
-::To start a node which provides RPC service, you can run the following commands
+*To start a node which provides RPC service, you can run the following commands*
 ```
 ./mvsd 
 ```
-just like what bitcoind does.
+**Just like what bitcoind does.**
 see RPC CALL LIST details: <https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List>
 
 2. It is a wallet controlled through the command line. You can manage your assets using commands. The basic functions include: creating an account, creating addresses and transferring assets. 
+
 show all commands mvsd supported.
 ```
 ./mvs-cli help
 ```
 
-### Creating a account
+### >>> Creating a account
 
-An account is used to store the account information for users. It is the most important proof that the users hold. Users no need to keep the wallet files and the wallet passwords secure, but have to ** backup mnemonics, once it is lost or forgotten, all your assets can't be found back, including the ETP. Please store mnemonics of the master private key in a safe place, such as copying to paper or storing them into an encrypted flash disk.**
+An account is used to store the account information for users. 
+It is the most important proof that the users hold. Users no need to keep the wallet files and the wallet passwords secure, **but have to backup mnemonics, once it is lost or forgotten, all your assets can't be found back, including the ETP. Please store mnemonics of the master private key in a safe place, such as copying to paper or storing them into an encrypted flash disk.**
 
 The exchange must have an online wallet to manage the deposit addresses of the users. 
 
-'''Note: Exchanges do not have to create a account for every user. An online wallet usually keeps all deposit addresses of a account. A cold wallet (offline wallet) is another storage option which provides better security.'''
+*Note: Exchanges do not have to create a account for every user. An online wallet usually keeps all deposit addresses of a account. A cold wallet (offline wallet) is another storage option which provides better security.*
 
 How to create an new account：<https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-account>
 
-### Generating Deposit Addresses
+### >>> Generating Deposit Addresses
 
 A wallet can store multiple addresses. The exchange needs to generate a deposit address for each user. 
 
 There are basically two methods to generate a deposit address: 
 
-#When the user deposit (ETP) for the first time, the program can dynamically generate ETP addresses. The advantage is that there is no need to generate addresses at fixed time intervals, while the disadvantage is that the exchange needs to pay extra effort to develop this function.
-#The exchange creates a batch of ETP addresses in advance. When the user charges ETP at the first time, the exchange platform assigns a ETP address to this user. The advantage is quick connections and no further development, while the disadvantage is the need to generate ETP addresses manually. 
+1. When the user deposit (ETP) for the first time, the program can dynamically generate ETP addresses. The advantage is that there is no need to generate addresses at fixed time intervals, while the disadvantage is that the exchange needs to pay extra effort to develop this function.
+2. The exchange creates a batch of ETP addresses in advance. When the user charges ETP at the first time, the exchange platform assigns a ETP address to this user. The advantage is quick connections and no further development, while the disadvantage is the need to generate ETP addresses manually. 
 
 We suggest exchanges to adopt the 2nd method which ensures fast connections to the exchanges. 
 
-To generate mvs-lci addresses in batch, you can use the command:  
+To generate MVS addresses in batch, you can use the command:  
 ```
 ./mvs-cli getnewaddress accountname accountpassword -n 1000
 ```
@@ -69,7 +80,7 @@ see <https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-address>
 Those addresses will be shown as json format reponse. The exchange needs to import these addresses into the database of the exchange, and distribute them to the users.
 
 
-### User deposits and deposit records
+### >>> User deposits and deposit records
 
 Regarding user deposit, the exchange need to be informed about the following:
 
