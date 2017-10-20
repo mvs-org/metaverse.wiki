@@ -1,23 +1,22 @@
-== Frequently-Used Documents ==
+## Frequently-Used Documents
 
-*[http://newmetaverse.org/white-paper/Metaverse-white-paper-v2.1-EN.pdf Metaverse Whitepaper]
+* <http://newmetaverse.org/white-paper/Metaverse-white-paper-v2.1-EN.pdf>
 
-== Standard Procedure ==
-#Deploy a Metaverse node on a Linux server
-##Download [https://mvs.org/#download Metaverse Wallet]
-#Do the following steps using mvs-cli commands
-##Create a account in wallet
-##Generate addresses in batch
-#Import Metaverse ETP addresses to the database
-##Import Metaverse ETP addresses into the database of the exchange
-##Assign the addresses to the users when the users deposit
-#Develop programs to fulfil the following functions:
-##Monitor new blocks through the API of the wallet (getblock method)
-##User imformation based depositing
-##Save the trading records related to the exchange
-#Other standard operations to connect to the website of the exchange
+## Standard Procedure
+* Deploy a Metaverse node on a Linux server. Download [https://mvs.org/#download Metaverse Wallet]
+* Do the following steps using mvs-cli commands
+1. Create a account in wallet
+2. Generate addresses in batch
+* Import Metaverse ETP addresses to the database
+1. Import Metaverse ETP addresses into the database of the exchange
+2. Assign the addresses to the users when the users deposit
+* Develop programs to fulfil the following functions:
+1. Monitor new blocks through the API of the wallet (getblock method)
+2. User imformation based depositing
+3. Save the trading records related to the exchange
+* Other standard operations to connect to the website of the exchange
 
-== A Brief Introduction of Metaverse(MVS) wallet ==
+## A Brief Introduction of Metaverse(MVS) wallet
 
 MVS wallet consist of 'mvsd' and 'mvs-cli';
 
@@ -40,7 +39,7 @@ show all commands mvsd supported.
 ./mvs-cli help
 ```
 
-== Creating a account ==
+### Creating a account
 
 An account is used to store the account information for users. It is the most important proof that the users hold. Users no need to keep the wallet files and the wallet passwords secure, but have to ** backup mnemonics, once it is lost or forgotten, all your assets can't be found back, including the ETP. Please store mnemonics of the master private key in a safe place, such as copying to paper or storing them into an encrypted flash disk.**
 
@@ -50,7 +49,7 @@ The exchange must have an online wallet to manage the deposit addresses of the u
 
 How to create an new account：<https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-account>
 
-== Generating Deposit Addresses ==
+### Generating Deposit Addresses
 
 A wallet can store multiple addresses. The exchange needs to generate a deposit address for each user. 
 
@@ -70,29 +69,29 @@ see <https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-address>
 Those addresses will be shown as json format reponse. The exchange needs to import these addresses into the database of the exchange, and distribute them to the users.
 
 
-== User deposits and deposit records==
+### User deposits and deposit records
 
 Regarding user deposit, the exchange need to be informed about the following:
 
-#Metaverse blockchain has only one main chain without side chains, will not fork, and will not have isolated blocks. you can find blocks information on <https://explorer.mvs.org>.
+* Metaverse blockchain has only one main chain without side chains, will not fork, and will not have isolated blocks. you can find blocks information on <https://explorer.mvs.org>.
 
-#A transaction recorded in Metaverse blockchain cannot be tampered with, which mean a confirmation represents a deposit success. we recommand the confirmation number over 40.
+* A transaction recorded in Metaverse blockchain cannot be tampered with, which mean a confirmation represents a deposit success. we recommand the confirmation number over 40.
 
-#There is no notification when the amount of asset in an address changes. The metaverse wallet DOES have an interface(listtxs) to query all transactions for an address. See details <https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-transaction>.
+* There is no notification when the amount of asset in an address changes. The metaverse wallet DOES have an interface(listtxs) to query all transactions for an address. See details <https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-transaction>.
 
-# Metaverse shares addresses for between ETP and other assets. More assets issued by users (such as stock or token) can be stored. The exchange should determine the type of assets when user deposit. Neither regard other assets as ETP shares or other assets nor confuse the withdrawal. The asset type need to be determined specifically.
+* Metaverse shares addresses for between ETP and other assets. More assets issued by users (such as stock or token) can be stored. The exchange should determine the type of assets when user deposit. Neither regard other assets as ETP shares or other assets nor confuse the withdrawal. The asset type need to be determined specifically.
 
 
-#mvsd is a full node, which needs to stay online to synchronize blocks. You can view the block synchronization status through the show state in the mvs-cli or RPC-CALL, where the left side is the local block height, while the right side is the node block height.
+* mvsd is a full node, which needs to stay online to synchronize blocks. You can view the block synchronization status through the show state in the mvs-cli or RPC-CALL, where the left side is the local block height, while the right side is the node block height.
 
-#In the exchange, the transfer between users should not be recorded through the blockchain. In general, it modifies the user's balance in the database directly. Only deposits and withdrawals should be recorded on the blockchain.
+* In the exchange, the transfer between users should not be recorded through the blockchain. In general, it modifies the user's balance in the database directly. Only deposits and withdrawals should be recorded on the blockchain.
 
 ''Regarding the 3rd point mentioned above:''
 
 ''The exchange needs to write code to monitor every transaction in a block and record all the transactions related to the exchanges addresses in the database. If a deposit occur, then the balance of the user should be updated.''
 
 
-=== CAUTION PLEASE ===
-# Metaverse wallet can combine small etp automaticly, no need to group small changes manually.
-# When sending assets , if use command 'send', my changes will go back to a random address belongs to this account. ** So we strongly recommand exchange platform to use 'sendfrom'/'sendmore'. **
+## CAUTION PLEASE
+* Metaverse wallet can combine small etp automaticly, no need to group small changes manually.
+* When sending assets , if use command 'send', my changes will go back to a random address belongs to this account. **So we strongly recommand exchange platform to use 'sendfrom'/'sendmore'.**
 
