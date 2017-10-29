@@ -10,7 +10,7 @@
     * [Balance](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-balances)
     * [Assets](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-assets-updating)
 
-* **Metaverse Wallet Releasenotes**
+* **Wallet Releasenotes**
   * [latest-releasenotes](http://blog.mvs.live/latest-releasenotes/)
   * [history-releasenotes](http://blog.mvs.live/history-releasenotes/)
 
