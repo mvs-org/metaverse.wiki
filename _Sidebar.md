@@ -1,11 +1,14 @@
 ### Menu
 * **Developers Guide**
-  * [Documents for exchange platform](https://github.com/mvs-org/metaverse/wiki/Deploy-Metaverse-wallet-for-exchange-platform)
+  * [Developers Guide](https://dev.mvs.org)
+  * [Developers Guide zh-cn中文](https://dev-zh.mvs.org)
+  * [JSON-RPC API Call List](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List).
+  * [Documents for Exchange platform](https://github.com/mvs-org/metaverse/wiki/Deploy-Metaverse-wallet-for-exchange-platform)
 * **Metaverse Wallet Releasenotes**
   * [latest-releasenotes](http://blog.mvs.live/latest-releasenotes/)
   * [history-releasenotes](http://blog.mvs.live/history-releasenotes/)
 
-* **CALL LIST**
+* **JSON-RPC API CALL LIST Quick Links**
   * [Blocks](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-blocks)
   * [Account](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-account)
   * [Address](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-account)
