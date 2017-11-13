@@ -1,964 +1,2040 @@
-# SPECIFICATION
-
-*please replace '$some' with your own parameter as below.*
-
-**All Json-rpc call POST HTTP request to '127.0.0.1:8820'**.
-
-if we use
-```bash
-./mvs-cli $command $param1 $param2 ...
+## JSON RPC API Description
+***
+* ## Endpoint
+```sh
+http://localhost:8820/rpc
 ```
-that should be equal as below in RPC-CALL case:
+* ## Request
+```js
+{"jsonrpc":"2.0", "id":1, "method":"getmininginfo", "params":[]}
+```
 
-Build Json, then POST to 'http://127.0.0.1:8820/rpc'
-```json
+* ## Response: 
+```js
 {
-	"method":"$command",
-	"params":["$param1", "$param2", ...]
-}
-```
-Obviously, you should use help command for all commands.
-```bash
-# see all commands
-./mvs-cli help
-# see help message of this command
-./mvs-cli help $command
-```
-Check here for the instance of source codes: <https://github.com/ViewBTC/mvs-exchange-tools> (keep updating).
-
-Some [Documentation For Server Setup](http://blog.mvs.live/metaverse-setup-guide-for-service/) in Chinese.
-
-# CALL LIST
-## >>> Blocks
-```bash
-# Inquiry the block hash, specify height
-./mvs-cli fetch-header -t  $block_height
-# Inquiry the block structure, specify block header and block data.
-./mvs-cli getblock  $block_hash --json=true
-# Inquiry the block structure, specify block header and block data.
-./mvs-cli getbestblockhash
-./mvs-cli getbestblockheader
-```
-
-## >>> Account
-MVS Account is based on [Hierarchical Deterministic, BIP32](https://bitcoin.org/en/glossary/hd-protocol).
-
-It's unnecessary to reserve your random-private-keys, only one master-key that is mnemonic for 24 words needs to be backed up.
-
-**It's extremely crucial and important to backup your master-key's mnemonic phrase. If you ever lose it, all assets will be gone.**
-
-### getnewaccount:
-generate new account from MVS. Consider accountname/password as your master key's alias.
-```
-./mvs-cli getnewaccount testaccount testaccount
-```
-```json
-{
-    "mnemonic": "grass proud sight meat normal quarter diagram explain slush mansion dawn gravity catalog task survey kiss major brick suit tenant version symptom lecture trial",
-    "default-address": "tVXYCvbGxqgKFhhfBp6KpqH7wfoYvSwbPr"
-}
-```
-
-### getaccount
-Show some existed account. Please see help message for details.
-```
-./mvs-cli getaccount testaccount testaccount trial
-```
-```json
-{
-    "name": "testaccount",
-    "mnemonic-key": "grass proud sight meat normal quarter diagram explain slush mansion dawn gravity catalog task survey kiss major brick suit tenant version symptom lecture trial",
-    "address-count": "1",
-    "user-status": "2"
-}
-```
-
-### importaccount
-```
-./mvs-cli importaccount -n importaccount -p importaccountpasswd -i 10 grass proud sight meat normal quarter diagram explain slush mansion dawn gravity catalog task survey kiss major brick suit tenant version symptom lecture trial
-```
-```json
-{
-    "name": "importaccount",
-    "mnemonic": "grass proud sight meat normal quarter diagram explain slush mansion dawn gravity catalog task survey kiss major brick suit tenant version symptom lecture trial",
-    "hd_index": "10",
-    "addresses": [
-        "tVXYCvbGxqgKFhhfBp6KpqH7wfoYvSwbPr",
-        "tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w",
-        "tK4bRgUT42MGXFTnRgSnz3KfByPz6fvfsG",
-        "tHnWqhZP2mn8iib9LtisjiKzkTBjsek67s",
-        "tCExdKzkiQX4YgkCV4YPqQdSqNVqRyGibt",
-        "tRxqhHcd3jjb53LRUt3do46xpaJm8n9haF",
-        "tFC4cgNbf5YhmezpPQaRw6jiURn2dZmWom",
-        "tFQEpwNCLZ1HBGDotcV9GwB96YeqdsVBqo",
-        "tPi2ELoUcetnripJezMR7EtGmSuJzNuHX4",
-        "tH51xDR4WTQvhfHD9wc393YnvkQZVMywDS"
-    ]
-}
-```
-
-### changepasswd
-```bash
-./mvs-cli changepasswd testaccount testaccount -p newpassword
-```
-
-## >>> Address
-generate new address from specified account.
-* **main-net address begin as 'M': MSCc2y6fyu31fkX4dAwp2qsAPuurcc86rM**
-* **test-net address begin as 't': tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w**
-
-We show examples here with testnet address.
-
-### getnewaddress
-```bash
-./mvs-cli getnewaddress -n 2 testaccount testaccount
-{
-    "addresses": [
-        "tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w",
-        "tVXYCvbGxqgKFhhfBp6KpqH7wfoYvSwbPr"
-    ]
-}
-```
-
-### listaddresses
-```bash
-./mvs-cli listaddresses testaccount testaccount
-```
-```json
-{
-    "addresses": [
-        "tDFbSYVpNsAkQ4aG84HZhtAGHWJq75r39w",
-        "tVXYCvbGxqgKFhhfBp6KpqH7wfoYvSwbPr"
-    ]
-}
-```
-
-
-## >>> Balances
-We display amount with integer bits in metaverse command-line/RPC call case.
-
-Example:
-ETP bits (8 times 0)
-```
-{
-    "total-confirmed": "200000001", // 2.0000001 ETP
-    "total-received": "1000000000", // 10 ETP
-    "total-unspent": "112345678", // 1.12345678 ETP
-    "total-frozen": "0"
-}
-```
-MVS.ZDC bits (6 times 0)
-```
-{
-    "total-confirmed": "200000001", // 200.000001 MVS.ZDC
-    "total-received": "1000000000", // 1000 MVS.ZDC
-    "total-unspent": "112345678", // 112.345678 MVS.ZD
-    "total-frozen": "0"
-}
-```
-
-### getbalance
-Show total-balance of this account.
-```
-./mvs-cli getbalance chenhao chenhao
-```
-```json
-{
-    "total-confirmed": "6059875918900",
-    "total-received": "6181075918900",
-    "total-unspent": "6059875918900",
-    "total-frozen": "0"
-}
-```
-
-### listbalances
-list balance of each address of this account.
-```bash
-./mvs-cli listbalances chenhao chenhao
-```
-```json
-{
-    "balances": [
-        {
-            "balance": {
-                "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp",
-                "confirmed": "318060000000",
-                "received": "318060000000",
-                "unspent": "318060000000",
-                "frozen": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "tDufUbYv2Ga8ReRYmqjvsM7u56br3XTqcr",
-                "confirmed": "3803175000000",
-                "received": "3803175000000",
-                "unspent": "3803175000000",
-                "frozen": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "tCYULUfAkFixcnWWRrpEx7uEUX7HiveXyf",
-                "confirmed": "1411200000000",
-                "received": "1411200000000",
-                "unspent": "1411200000000",
-                "frozen": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "tMHMVgcc1FPLcLeXVkzL4zQpuEdJSn3MGp",
-                "confirmed": "1000958900",
-                "received": "1000958900",
-                "unspent": "1000958900",
-                "frozen": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "tMe7kzY2riAPh7cNDgr97choBkbNnQPu1y",
-                "confirmed": "499980000",
-                "received": "499980000",
-                "unspent": "499980000",
-                "frozen": "0"
-            }
-        },
-        {
-            "balance": {
-                "address": "tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt",
-                "confirmed": "131299990000",
-                "received": "252499990000",
-                "unspent": "131299990000",
-                "frozen": "0"
-            }
-        }
-    ]
-}
-```
-
-### fetch-balance
-see balance of any address of whole network.
-```bash
-./mvs-cli fetch-balance tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp
-```
-```json
-{
-    "balance": {
-        "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp",
-        "confirmed": "318060000000",
-        "received": "318060000000",
-        "unspent": "318060000000"
+    "id":1,
+    "jsonrpc":"2.0",
+    "result": {
+        "status": "false",
+        "height": "648078",
+        "rate": "0",
+        "difficulty": "22551405875953"
     }
 }
 ```
 
-## >>> Transaction
-
-### fetch-tx/gettransaction 
-see transaction of specified hash.
-```bash
-./mvs-cli fetch-tx/gettransaction 6f2ee246af04f226dbf598749db885e44830eac61f065069dfd8d790fc58d7c0
+* ## Error Response
+```js
+{"jsonrpc":"2.0", "id":1, "error": {"code": -10000, "message": "Method not found"}}
 ```
-```json
-{
-    "transaction": {
-        "hash": "90085d2fbc39290220548bb2c719c1863714507395175c8ea8e622359410ac72",
-        "inputs": [
-            {
-                "previous_output": {
-                    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
-                    "index": "4294967295"
-                },
-                "script": "[ 03396301 ]",
-                "sequence": "0"
-            }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "index": "0",
-                "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp",
-                "script": "dup hash160 [ b955ec8cc2a3521c429118dc381950392810a8da ] equalverify checksig",
-                "value": "285000000",
-                "attachment": {
-                    "type": "etp"
-                }
-            }
-        ],
-        "version": "1"
-    }
-}
-```
-
-### fetch-history
-see transactions of any address.
-```bash
-./mvs-cli fetch-history tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp
-```
-```json
-{
-    "transfers": [
-        {
-            "received": {
-                "hash": "90085d2fbc39290220548bb2c719c1863714507395175c8ea8e622359410ac72",
-                "height": "90937",
-                "index": "0"
-            },
-            "value": "285000000"
-        },
-        {
-            "received": {
-                "hash": "b8b877f647c4394a0efca7d86b40e1c0ee04f064782b00c4008a11f5aa4d667b",
-                "height": "89822",
-                "index": "0"
-            },
-            "value": "285000000"
-        }
+## API Methods
+* **`Wallet`**
+  * [changepasswd](#changepasswd)
+  * [deleteaccount](#deleteaccount)
+  * [deposit](#deposit)
+  * [exportaccountasfile](#exportaccountasfile)
+  * [getaccount](#getaccount)
+  * [getbalance](#getbalance)
+  * [getnewaccount](#getnewaccount)
+  * [getnewaddress](#getnewaddress)
+  * [importaccount](#importaccount)
+  * [importaccountfromfile](#importaccountfromfile)
+  * [listaddresses](#listaddresses)
+  * [listbalances](#listbalances)
+  * [send](#send)
+  * [sendfrom](#sendfrom)
+  * [sendmore](#sendmore)
+  * [validateaddress](#validateaddress)
+* **`Mining`**
+  * [getmininginfo](#getmininginfo)
+  * [getwork](#getwork)
+  * [setminingaccount](#setminingaccount)
+  * [start](#start)
+  * [stop](#stop)
+  * [stopall](#stopall)
+  * [submitwork](#submitwork)
+* **`Blockchain`**
+  * [fetchheaderext](#fetchheaderext)
+  * [getbestblockhash](#getbestblockhash)
+  * [getbestblockheader](#getbestblockheader)
+  * [getblock](#getblock)
+  * [getmemorypool](#getmemorypool)
+  * [getpeerinfo](#getpeerinfo)
+  * [getpublickey](#getpublickey)
+  * [gettransaction](#gettransaction)
+  * [listtxs](#listtxs)
+  * [xfetchbalance](#xfetchbalance)
+  * [xfetchutxo](#xfetchutxo)
+* **`Assets`**
+  * [createasset](#createasset)
+  * [deleteunissuedasset](#deleteunissuedasset)
+  * [getaccountasset](#getaccountasset)
+  * [getaddressasset](#getaddressasset)
+  * [getasset](#getasset)
+  * [issue](#issue)
+  * [issuefrom](#issuefrom)
+  * [listassets](#listassets)
+  * [sendasset](#sendasset)
+  * [sendassetfrom](#sendassetfrom)
+* **`MultiSign`**
+  * [createmultisigtx](#createmultisigtx)
+  * [deletemultisig](#deletemultisig)
+  * [getnewmultisig](#getnewmultisig)
+  * [listmultisig](#listmultisig)
+  * [signmultisigtx](#signmultisigtx)
+## JSON RPC API Reference
+***
+>## `Wallet`
+* # `changepasswd`
+    changepasswd
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `NEWPASSWD` New password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "NEWPASSWD"
     ]
-}
-```
+     ```
+    ##### Returns
+    `Object` - sucess or not
 
-### listtxs
-see transactions that related my account.Old version wallet has no transaction history paging fuction.
-```bash
-./mvs-cli listtxs -a tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp chenhao chenhao
-```
-```json
-{
-    "transactions": [
-        {
-            "hash": "b8b877f647c4394a0efca7d86b40e1c0ee04f064782b00c4008a11f5aa4d667b",
-            "height": "89822",
-            "timestamp": "1494563846",
-            "direction": "receive",
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"changepasswd","params":["test", "123456"],"id":1}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 1, 
+        "error": {
+            "message": "the option 'NEWPASSWD' is required but missing", 
+            "code": 1021
+        }
+    }
+    ```
+    
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"changepasswd","params":["test", "123456", "--password", "test123456"],"id":1}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 1, 
+        "result": true
+    }
+    ```
+    ***
+* # `deleteaccount`
+    deleteaccount
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `LASTWORD` The last word of your private-key phrase.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "LASTWORD"
+    ]
+     ```
+    ##### Returns
+    `String` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"deleteaccount","params":["test", "123456", "word"],"id":2}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 2, 
+        "result": "delete successfully!"
+    }
+    ```
+    ***
+* # `deposit`
+    Deposit some etp, then get reward for frozen some etp.
+    ##### Parameters (optional)
+    1. `-a` or `[--address]` The deposit target address.
+    2. `-d` or `[--deposit]` Deposits support [7, 30, 90, 182, 365] days. defaluts to 7 days
+    3. `-f` or `[--fee]` The fee of tx. default_value 0.0001 etp
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `AMOUNT` How many you will deposit.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "AMOUNT"
+    ]
+     ```
+    ##### Returns
+    `Object` - deposit transaction to be send.
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"deposit","params":["test", "123456", "100000000000"],"id":3}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 3, 
+        "result": {
+            "transaction": {
+                "inputs": [
+                    {
+                        "previous_output": {
+                            "index": "1", 
+                            "hash": "95766456282830e9d527dae3875546b6602f3d6b394fd375c0c611e3a4323512"
+                        }, 
+                        "script": "[ 3045022100abc4ba4cd5cdf7aeff93b94e1f5810186a2ca4652cad1466b1069c97702b3ac80220395e12d2d1f29decef0c386531dfc391544c2ae7883c90ed3029c66d386895c501 ] [ 02733174564d4f6e721081f2caedb97612140c59de8ee2be43257924438b09d80b ]", 
+                        "sequence": "4294967295", 
+                        "address": "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"
+                    }
+                ], 
+                "lock_time": "0", 
+                "version": "2", 
+                "hash": "02cc2fb73a35c5b1b1d15d76e34a674d39702973d2d0d94aa28c7aea8b45b0f3", 
+                "outputs": [
+                    {
+                        "index": "0", 
+                        "script": "[ 7062 ] numequalverify dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                        "attachment": {
+                            "type": "etp"
+                        }, 
+                        "value": "100000000000", 
+                        "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
+                    }, 
+                    {
+                        "index": "1", 
+                        "script": "dup hash160 [ 4aa9e07c613f9dde2aae258d5ff3bd7bbbf98348 ] equalverify checksig", 
+                        "attachment": {
+                            "type": "etp"
+                        }, 
+                        "value": "4999800299950000", 
+                        "address": "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"
+                    }
+                ]
+            }
+        }
+    }
+    ```
+    ***
+* # `exportaccountasfile`
+    export account as file
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `LASTWORD` The last word of your master private-key phrase.
+    4. `DESTINATION` account info storage file path
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "LASTWORD", 
+        "DESTINATION"
+    ]
+     ```
+    ##### Returns
+    `String` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"exportaccountasfile","params":["test", "123456", "word", "~/.metaverse/"],"id":4}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 4, 
+        "result": "success"
+    }
+    ```
+    ***
+* # `getaccount`
+    Show account details
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `LASTWORD` The last word of your master private-key phrase.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "LASTWORD"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+    1. `name` - account name
+    2. `mnemonic-key` - master private key
+    3. `address-count` - addresses created
+    4. `user-status` - 0:locked, 2: normal
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getaccount","params":["test", "123456", "word"],"id":5}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 5, 
+        "result": {
+            "user-status": "2", 
+            "name": "test", 
+            "mnemonic-key": "mother ride despair impose degree truck pet scrub mind art brain galaxy sadness cover crater waste arrest invest hip crush loan brisk pave cheap", 
+            "address-count": "2"
+        }
+    }
+    ```
+    ***
+* # `getbalance`
+    Show total balance details of this account.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Object` - balance summaries
+    1. `total-confirmed` - total confirmed(unspent) etp amount
+    2. `total-received` - total received etp amount
+    3. `total-unspent` - total unspent etp amount
+    4. `total-available` - total available etp amount
+    5. `total-frozen` - total frozen etp amount
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getbalance","params":["test", "123456"],"id":6}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 6, 
+        "result": {
+            "total-received": "5000000600000000", 
+            "total-available": "5000000300000000", 
+            "total-confirmed": "600000000", 
+            "total-frozen": "300000000", 
+            "total-unspent": "5000000600000000"
+        }
+    }
+    ```
+    ***
+* # `getnewaccount`
+    Generate a new account from this wallet.
+    ##### Parameters (optional)
+    1. `-l` or `[--language]` Options are 'en', 'es', 'ja', 'zh_Hans', 'zh_Hant' and 'any', defaults to 'en'.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+    1. `mnemonic` - the master private key of your account
+    2. `default-address` - address of the account
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getnewaccount","params":["-l", "en", "test", "123456"],"id":7}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 7, 
+        "result": {
+            "mnemonic": "actor slam shove essence person between lucky harsh myself hole tomorrow sausage buddy young kitten motor traffic rare wisdom month payment drill vanish oval", 
+            "default-address": "MDtdyESeZB73RCYR1G4b7443ModzGwYWrF"
+        }
+    }
+    ```
+    ***
+* # `getnewaddress`
+    Generate new address for this account.
+    ##### Parameters (optional)
+    1. `-n` or `[--number]` The address count.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Array` - return a list of new address
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getnewaddress","params":["-n", "2", "test", "123456"],"id":8}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 8, 
+        "result": [
+            "MM6VxRZ9b1GzbapkVCnWwqo3gbe5sDgf9G", 
+            "MDuwgNWVp4rHGLcDRro7joees9Z75s9o9X"
+        ]
+    }
+    ```
+    ***
+* # `importaccount`
+    importaccount
+    ##### Parameters (optional)
+    1. `-i` or `[--hd_index]` Teh HD index for the account.
+    2. `-l` or `[--language]` The language identifier of the dictionary of the mnemonic. Options are 'en', 'es', 'ja', 'zh_Hans', 'zh_Hant' and 'any', defaults to 'any'.
+    3. `-n` or `[--accoutname]` Account name.
+    4. `-p` or `[--password]` Account password.
+    ##### Parameters (positional)
+    1. `WORD` The set of words that that make up the mnemonic. If not specified the words are read from STDIN.
+    ```js
+    params:[
+        "WORD"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+    1. `name` - account name.
+    2. `mnemonic` - master private key
+    3. `hd_index` - how many addresses generated.
+    4. `address` - address list
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"importaccount","params":["-i", "3", "-l", "en", "-n", "test", "-p", "123456", "--WORD", "mother ride despair impose degree truck pet scrub mind art brain galaxy sadness cover crater waste arrest invest hip crush loan brisk pave cheap"],"id":9}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 9, 
+        "result": {
+            "mnemonic": "mother ride despair impose degree truck pet scrub mind art brain galaxy sadness cover crater waste arrest invest hip crush loan brisk pave cheap", 
+            "addresses": [
+                "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV", 
+                "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2", 
+                "MS9m8zpVPkDYAXhmeHmhE3TgJugP3zHtAL"
+            ], 
+            "name": "test", 
+            "hd_index": "3"
+        }
+    }
+    ```
+    ***
+* # `importaccountfromfile`
+    importaccountfromfile
+    ##### Parameters (positional)
+    1. `FILE` account info file
+    2. `PASSWORD` password used to dencrypt account info file
+    ```js
+    params:[
+        "FILE", 
+        "PASSWORD"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+    1. `name` - account name
+    2. `address-count` - address count generated
+    3. `unissued-asset-count` - unissued asset count
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"importaccountfromfile","params":["~/.metaverse/test", "123456"],"id":10}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 10, 
+        "result": {
+            "unissued-asset-count": "0", 
+            "name": "test", 
+            "address-count": "2"
+        }
+    }
+    ```
+    ***
+* # `listaddresses`
+    List available addresses of this account.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Array` - return the list of generated address
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"listaddresses","params":["test", "123456"],"id":11}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 11, 
+        "result": [
+            "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV", 
+            "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"
+        ]
+    }
+    ```
+    ***
+* # `listbalances`
+    List all balance details of each address of this account.
+    ##### Parameters (optional)
+    1. `-n` or `[--nozero]` List non-zero upsent records.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Array` - return balance of each address
+    1. `confirmed` - the address confirmed(unspent) etp amount
+    2. `received` - the address received etp amount
+    3. `unspent` - the address unspent etp amount
+    4. `available` - the address available etp amount
+    5. `frozen` - the address frozen etp amount
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"listbalances","params":["test", "123456"],"id":12}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 12, 
+        "result": [
+            {
+                "unspent": "5000000600000000", 
+                "received": "5000000600000000", 
+                "confirmed": "5000000600000000", 
+                "frozen": "300000000", 
+                "available": "5000000300000000", 
+                "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
+            }, 
+            {
+                "unspent": "0", 
+                "received": "0", 
+                "confirmed": "0", 
+                "frozen": "0", 
+                "available": "0", 
+                "address": "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"
+            }
+        ]
+    }
+    ```
+    ***
+* # `send`
+    send etp to a targert address, mychange goes to another existed address of this account.
+    ##### Parameters (optional)
+    1. `-f` or `[--fee]` The fee of tx. default_value 0.0001 etp
+    2. `-m` or `[--memo]` The memo to descript transaction
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `TOADDRESS` Send to this address
+    4. `AMOUNT` How many you will spend
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "TOADDRESS", 
+        "AMOUNT"
+    ]
+     ```
+    ##### Returns
+    `Object` - return the transaction
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"send","params":["test", "123456", "MCH7xHbfVD8viUcZ3xgDdSJANhS7DQDJAi", "100000000000"],"id":13}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 13, 
+        "result": {
             "inputs": [
                 {
-                    "address": ""
+                    "previous_output": {
+                        "index": "2", 
+                        "hash": "ccaa270fbcc55583cfcb911a35a4a4aa92f68c311ecdd62790c63f2c8119c4eb"
+                    }, 
+                    "script": "[ 3045022100c490ca97e4100a956c70da14b3a3d882a54fa7b3b103c55871ec7c71fbeb1f4702201c2ab0e68ff4cd7175145cb5fca3941179dfa1f53a99e9c4b8c32af55f55d64101 ] [ 0240bc01ddeed51ee13363348b1f992a0e34c9657a1bae91ee4927fb319bdbe8b8 ]", 
+                    "sequence": "4294967295", 
+                    "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
                 }
-            ],
+            ], 
+            "lock_time": "0", 
+            "version": "2", 
+            "hash": "ef0f1ba4e7e10f084aa4287d952699e832b77c4c87abbea3e1ba088604c4f745", 
             "outputs": [
                 {
-                    "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp",
-                    "etp-value": "285000000",
+                    "index": "0", 
+                    "script": "dup hash160 [ 3007c09fdedeebcd243e23ff59ede328c2da5c9f ] equalverify checksig", 
                     "attachment": {
                         "type": "etp"
-                    }
+                    }, 
+                    "value": "100000000000", 
+                    "address": "MCH7xHbfVD8viUcZ3xgDdSJANhS7DQDJAi"
+                }, 
+                {
+                    "index": "1", 
+                    "script": "dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                    "attachment": {
+                        "type": "etp"
+                    }, 
+                    "value": "4999700299970000", 
+                    "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
                 }
             ]
-        },
-        {
-            "hash": "90085d2fbc39290220548bb2c719c1863714507395175c8ea8e622359410ac72",
-            "height": "90937",
-            "timestamp": "1494603096",
-            "direction": "receive",
+        }
+    }
+    ```
+    ***
+* # `sendfrom`
+    send etp from a specified address of this account to target address, mychange goes to from_address.
+    ##### Parameters (optional)
+    1. `-f` or `[--fee]` The fee of tx. default_value 0.0001 etp
+    2. `-m` or `[--memo]` The memo to descript transaction
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `FROMADDRESS` Send from this address
+    4. `TOADDRESS` Send to this address
+    5. `AMOUNT` How many you will spend
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "FROMADDRESS", 
+        "TOADDRESS", 
+        "AMOUNT"
+    ]
+     ```
+    ##### Returns
+    `Object` - return the transaction
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"sendfrom","params":["test", "123456", "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV", "MCH7xHbfVD8viUcZ3xgDdSJANhS7DQDJAi", "100000000000"],"id":14}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 14, 
+        "result": {
             "inputs": [
                 {
-                    "address": ""
+                    "previous_output": {
+                        "index": "1", 
+                        "hash": "730bc3cd92eb60168a7b30a29246d61ef7670e559c4f256a485e79286da4bba9"
+                    }, 
+                    "script": "[ 304402205a5b6edde3f00295b0132cca443c68f270205e66be1e4423f6529c1a53de226d022036ba0fe32697813a3e59008611b3a7e21402eaa1674d0a45a3c061c8b4c2f32301 ] [ 0240bc01ddeed51ee13363348b1f992a0e34c9657a1bae91ee4927fb319bdbe8b8 ]", 
+                    "sequence": "4294967295", 
+                    "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
                 }
-            ],
+            ], 
+            "lock_time": "0", 
+            "version": "2", 
+            "hash": "c0097c2f729e6745e71f02aa534fd8f9c09f528c016fa6cd3e1501d6f70266d0", 
             "outputs": [
                 {
-                    "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp",
-                    "etp-value": "285000000",
+                    "index": "0", 
+                    "script": "dup hash160 [ 3007c09fdedeebcd243e23ff59ede328c2da5c9f ] equalverify checksig", 
                     "attachment": {
                         "type": "etp"
-                    }
+                    }, 
+                    "value": "100000000000", 
+                    "address": "MCH7xHbfVD8viUcZ3xgDdSJANhS7DQDJAi"
+                }, 
+                {
+                    "index": "1", 
+                    "script": "dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                    "attachment": {
+                        "type": "etp"
+                    }, 
+                    "value": "4999500299950000", 
+                    "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
                 }
             ]
         }
+    }
+    ```
+    ***
+* # `sendmore`
+    send etp to multi target addresses, must specify mychange address.
+    ##### Parameters (optional)
+    1. `-f` or `[--fee]` The fee of tx. default_value 0.0001 etp
+    2. `-m` or `[--mychange]` Mychange to this address
+    3. `-r` or `[--receivers]` Send to [address:amount]
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
     ]
-}
-```
-Version 0.7.0 wallet has transactions paging fuction
-```bash
-./mvs-cli listtxs -a tDm2xzMJQPWeCEoRVCwMEezfyRZTQW7VSu test4 123456 -i 1 -l 2
-```
+     ```
+    ##### Returns
+    `Object` - return the transaction
 
-```json
-{
-    "total_page": "1498",
-    "current_page": "1",
-    "transaction_count": "2",
-    "transactions": [
-        {
-            "hash": "7642013435f7eb86579f16ecf26f73740a28be3320928e207a60246a553c45a9",
-            "height": "160152",
-            "timestamp": "1504781975",
-            "direction": "receive",
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"sendmore","params":["test", "123456", "-r", "MDqwRYEBqQXVxDQnUGpXJoTsH2RuxmXrrs:100000000000", "-r", "MShZjQLzrYCtwTvNfjgcL2fWGH4GKVZXGT:100000000000"],"id":15}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 15, 
+        "result": {
             "inputs": [
                 {
-                    "address": "",
-                    "script": "[ 03987102 ]"
+                    "previous_output": {
+                        "index": "1", 
+                        "hash": "ef065f9614e6dbc16f19d8237b75db6e8f5d46cd235dc78039b4be02f3fad736"
+                    }, 
+                    "script": "[ 3045022100d4ff3269bf374136054edeab0d75fb49e47ca21a81db231378edc97e50fc679102203f7c33579bdbd0db42c8b11034422d75c98427709b965bd310acd127b34bc83201 ] [ 0240bc01ddeed51ee13363348b1f992a0e34c9657a1bae91ee4927fb319bdbe8b8 ]", 
+                    "sequence": "4294967295", 
+                    "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
                 }
-            ],
+            ], 
+            "lock_time": "0", 
+            "version": "2", 
+            "hash": "9057283e0996aac98af902fe3139e57435ac3f6bfe9351f226caa01b36007722", 
             "outputs": [
                 {
-                    "own": "true",
-                    "address": "tDm2xzMJQPWeCEoRVCwMEezfyRZTQW7VSu",
-                    "script": "dup hash160 [ 4af9854d20c06026e7c86cb94ae009da17f58e5b ] equalverify checksig",
-                    "etp-value": "257212499",
+                    "index": "0", 
+                    "script": "dup hash160 [ 4134d099f4b24b31c65ac2ca7ff9d561ecc0f7af ] equalverify checksig", 
                     "attachment": {
                         "type": "etp"
-                    }
+                    }, 
+                    "value": "100000000000", 
+                    "address": "MDqwRYEBqQXVxDQnUGpXJoTsH2RuxmXrrs"
+                }, 
+                {
+                    "index": "1", 
+                    "script": "dup hash160 [ ce3903c855a170afafa524fbe67b32de63aa1ed6 ] equalverify checksig", 
+                    "attachment": {
+                        "type": "etp"
+                    }, 
+                    "value": "100000000000", 
+                    "address": "MShZjQLzrYCtwTvNfjgcL2fWGH4GKVZXGT"
+                }, 
+                {
+                    "index": "2", 
+                    "script": "dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                    "attachment": {
+                        "type": "etp"
+                    }, 
+                    "value": "4999200299930000", 
+                    "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
                 }
             ]
-        },
-        {
-            "hash": "57619fde7971c636ebabbfbddc701040003c15569b4bba09e0ba9ea2e34e2f4d",
-            "height": "160151",
-            "timestamp": "1504781972",
-            "direction": "receive",
+        }
+    }
+    ```
+    ***
+* # `validateaddress`
+    validate address
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `ADDRESS` address
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "ADDRESS"
+    ]
+     ```
+    ##### Returns
+    `Boolean` - the address is valid or not
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"validateaddress","params":["test", "123456", "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"],"id":16}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 16, 
+        "result": "valid address MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"
+    }
+    ```
+    ***
+>## `Mining`
+* # `getmininginfo`
+    getmining info
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Object` - mining info
+    1. `status` - mining or not.
+    2. `rate` - hashs/s
+    3. `difficulty` - difficulty
+    4. `height` - block height
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getmininginfo","params":["test", "123456"],"id":17}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 17, 
+        "result": {
+            "mining-info": {
+                "status": "false", 
+                "difficulty": "22811760", 
+                "rate": "0", 
+                "height": "821"
+            }
+        }
+    }
+    ```
+    ***
+* # `getwork`
+    getwork to get mining info
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getwork","params":[],"id":18}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 18, 
+        "result": {
+            "jsonrpc": "1.0", 
+            "id": "1", 
+            "result": [
+                "0x3581eb99481009c9e42bb667a64658c37422b01c6282b0cbdcdfc821f84b4edb", 
+                "0xcdf42a47e552f9b4eb01d44a7b6a2b057fbfa1070f3148fd8e7f937a417ffdc1", 
+                "0x00000000000c53b59ac4c124c18bb4cf4b25a146809abce70efd33c1607921dc"
+            ]
+        }
+    }
+    ```
+    ***
+* # `setminingaccount`
+    setmining account when pool mining.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `PAYMENT_ADDRESS` the payment address of this account.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "PAYMENT_ADDRESS"
+    ]
+     ```
+    ##### Returns
+    `String` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"setminingaccount","params":["test", "123456", "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"],"id":19}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 19, 
+        "result": "setting address [MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2] successfully."
+    }
+    ```
+    ***
+* # `start`
+    start solo mining.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `String` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"start","params":["test", "123456"],"id":20}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 20, 
+        "result": "solo mining started at MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2."
+    }
+    ```
+    ***
+* # `stop`
+    stop solo mining.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `String` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"stop","params":["test", "123456"],"id":21}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 21, 
+        "result": "mining stoped."
+    }
+    ```
+    ***
+* # `stopall`
+    stop mvsd.
+    ##### Parameters (positional)
+    1. `ADMINNAME` admin name.
+    2. `ADMINAUTH` admin password/authorization.
+    ```js
+    params:[
+        "ADMINNAME", 
+        "ADMINAUTH"
+    ]
+     ```
+    ##### Returns
+    `String` - mvs server stoped.
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"stopall","params":["administrator", "administrator"],"id":22}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 22, 
+        "result": "mvs server stoped."
+    }
+    ```
+    ***
+* # `submitwork`
+    submitwork to submit mining result.
+    ##### Parameters (positional)
+    1. `NOUNCE` nounce.
+    2. `HEADERHASH` header hash.
+    3. `MIXHASH` mix hash.
+    ```js
+    params:[
+        "NOUNCE", 
+        "HEADERHASH", 
+        "MIXHASH"
+    ]
+     ```
+    ##### Returns
+    `Boolean` - return submit success or not
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"submitwork","params":["510e97b19fd66cc1", "3581eb99481009c9e42bb667a64658c37422b01c6282b0cbdcdfc821f84b4edb", "84466639954022912678747341235003283994844539402926174863653111473524386000443"],"id":23}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 23, 
+        "result": true
+    }
+    ```
+    ***
+>## `Blockchain`
+* # `fetchheaderext`
+    fetchheaderext
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `NUMBER` Block number, or earliest, latest or pending
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "NUMBER"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"fetchheaderext","params":["test", "123456", "0"],"id":24}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 24, 
+        "result": {
+            "nonce": "0", 
+            "hash": "e1925937802ddd4cf4863ae4a1a33338877dccee1d3a0bbccc6d75b8c240675f", 
+            "bits": "1", 
+            "previous_block_hash": "0000000000000000000000000000000000000000000000000000000000000000", 
+            "number": "0", 
+            "transaction_count": "0", 
+            "version": "1", 
+            "mixhash": "0", 
+            "time_stamp": "1508986440", 
+            "merkle_tree_hash": "3aa85dd716bd94cab771a93ea8d0ae15df63f11ba01b298ac7091f07cc2da880"
+        }
+    }
+    ```
+    ***
+* # `getbestblockhash`
+    get best blockhash
+    ##### Returns
+    `String` - best block hash
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getbestblockhash","params":[],"id":25}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 25, 
+        "result": "633b3268ede12736e81d151cc344bff8d26b7ade4d80a69db27c6c581a8e1d01"
+    }
+    ```
+    ***
+* # `getbestblockheader`
+    get best blockheader
+    ##### Returns
+    `Object` - best block header
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getbestblockheader","params":[],"id":26}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 26, 
+        "result": {
+            "nonce": "7722496578557022359", 
+            "hash": "fa26311f98371f83b737c07cc05d615e0c7b716188c64d24b6df23e17e01d691", 
+            "bits": "1", 
+            "previous_block_hash": "e1925937802ddd4cf4863ae4a1a33338877dccee1d3a0bbccc6d75b8c240675f", 
+            "number": "1", 
+            "transaction_count": "0", 
+            "version": "1", 
+            "mixhash": "47597797143417045886903555345346333109819709284889931755188005936950690907038", 
+            "time_stamp": "1509096803", 
+            "merkle_tree_hash": "f91fcae5d3223441175735e7adb318004a6e7400eb01b6f3df13fa4b1e3feab9"
+        }
+    }
+    ```
+    ***
+* # `getblock`
+    Get sepcified block header from wallet.
+    ##### Parameters (positional)
+    1. `HASH` block hash.
+    2. `JSON` use json format or not, default is false
+    ```js
+    params:[
+        "HASH", 
+        "JSON"
+    ]
+     ```
+    ##### Returns
+    `Object` - block detail
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getblock","params":["2e308fbcd08623f67c2057c19b53e82512388c354729eef86aba923dc9d162e6", "--json", "true"],"id":27}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 27, 
+        "result": {
+            "header": {
+                "result": {
+                    "nonce": "1187693506412349803", 
+                    "hash": "2e308fbcd08623f67c2057c19b53e82512388c354729eef86aba923dc9d162e6", 
+                    "bits": "1", 
+                    "number": "2", 
+                    "transaction_count": "1", 
+                    "mixhash": "102715073292893923628290858396344150009889387711784906893245729235330861356261", 
+                    "version": "1", 
+                    "previous_block_hash": "9b5c9a2d71b40d61a28729ad290a82d059e303bb2a18ef3c5e4c541c786ea3bf", 
+                    "time_stamp": "1509342591", 
+                    "merkle_tree_hash": "1b101da51413938f75ccaa5608a9885a3ae2a5fb523caf3ca74bc284302dfc09"
+                }
+            }, 
+            "txs": {
+                "transactions": [
+                    {
+                        "inputs": [
+                            {
+                                "previous_output": {
+                                    "index": "4294967295", 
+                                    "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+                                }, 
+                                "sequence": "0", 
+                                "script": "[ 0102 ]"
+                            }
+                        ], 
+                        "lock_time": "0", 
+                        "version": "1", 
+                        "hash": "1b101da51413938f75ccaa5608a9885a3ae2a5fb523caf3ca74bc284302dfc09", 
+                        "outputs": [
+                            {
+                                "index": "0", 
+                                "script": "dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                                "attachment": {
+                                    "type": "etp"
+                                }, 
+                                "value": "300000000", 
+                                "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+    ```
+    ***
+* # `getmemorypool`
+    Returns all transactions in memory pool.
+    ##### Returns
+    `Array` - list of transactions
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getmemorypool","params":[],"id":28}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 28, 
+        "result": [
+            {
+                "inputs": [
+                    {
+                        "previous_output": {
+                            "index": "2", 
+                            "hash": "ccaa270fbcc55583cfcb911a35a4a4aa92f68c311ecdd62790c63f2c8119c4eb"
+                        }, 
+                        "script": "[ 3045022100c490ca97e4100a956c70da14b3a3d882a54fa7b3b103c55871ec7c71fbeb1f4702201c2ab0e68ff4cd7175145cb5fca3941179dfa1f53a99e9c4b8c32af55f55d64101 ] [ 0240bc01ddeed51ee13363348b1f992a0e34c9657a1bae91ee4927fb319bdbe8b8 ]", 
+                        "sequence": "4294967295", 
+                        "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
+                    }
+                ], 
+                "lock_time": "0", 
+                "version": "2", 
+                "hash": "ef0f1ba4e7e10f084aa4287d952699e832b77c4c87abbea3e1ba088604c4f745", 
+                "outputs": [
+                    {
+                        "index": "0", 
+                        "script": "dup hash160 [ 3007c09fdedeebcd243e23ff59ede328c2da5c9f ] equalverify checksig", 
+                        "attachment": {
+                            "type": "etp"
+                        }, 
+                        "value": "100000000000", 
+                        "address": "MCH7xHbfVD8viUcZ3xgDdSJANhS7DQDJAi"
+                    }, 
+                    {
+                        "index": "1", 
+                        "script": "dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                        "attachment": {
+                            "type": "etp"
+                        }, 
+                        "value": "4999700299970000", 
+                        "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
+                    }
+                ]
+            }
+        ]
+    }
+    ```
+    ***
+* # `getpeerinfo`
+    get peer info
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Array` - list of peers
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getpeerinfo","params":["test", "123456"],"id":29}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 29, 
+        "result": [
+            "138.68.15.134:5251", 
+            "198.199.84.199:5251", 
+            "178.62.83.250:5251"
+        ]
+    }
+    ```
+    ***
+* # `getpublickey`
+    getpublickey
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `ADDRESS` Address.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "ADDRESS"
+    ]
+     ```
+    ##### Returns
+    `Object` - return the public key
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getpublickey","params":["test", "123456", "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"],"id":30}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 30, 
+        "result": {
+            "public-key": "02733174564d4f6e721081f2caedb97612140c59de8ee2be43257924438b09d80b", 
+            "address": "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"
+        }
+    }
+    ```
+    ***
+* # `gettransaction`
+    gettransaction
+    ##### Parameters (positional)
+    1. `HASH` The Base16 transaction hash of the transaction to get. If not specified the transaction hash is read from STDIN.
+    ```js
+    params:[
+        "HASH"
+    ]
+     ```
+    ##### Returns
+    `Object` - get the transaction
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"gettransaction","params":["7cd20505a86400120c82be4f56d3c07a81007d51976dfc5e952296fce95afbad"],"id":31}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 31, 
+        "result": {
             "inputs": [
                 {
-                    "address": "",
-                    "script": "[ 03977102 ]"
+                    "previous_output": {
+                        "index": "2", 
+                        "hash": "9057283e0996aac98af902fe3139e57435ac3f6bfe9351f226caa01b36007722"
+                    }, 
+                    "script": "[ 304402202b0ea05973fd39a1f335bf951732520fbb65619893048ba3454c3b84c5a28ccf0220694e69f0d7aae622fe99fa3eac423dfb6b74d9fab9b0f9e3fe518a03db4ab93b01 ] [ 0240bc01ddeed51ee13363348b1f992a0e34c9657a1bae91ee4927fb319bdbe8b8 ]", 
+                    "sequence": "4294967295", 
+                    "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
                 }
-            ],
+            ], 
+            "lock_time": "0", 
+            "hash": "7cd20505a86400120c82be4f56d3c07a81007d51976dfc5e952296fce95afbad", 
             "outputs": [
                 {
-                    "own": "true",
-                    "address": "tDm2xzMJQPWeCEoRVCwMEezfyRZTQW7VSu",
-                    "script": "dup hash160 [ 4af9854d20c06026e7c86cb94ae009da17f58e5b ] equalverify checksig",
-                    "etp-value": "257212499",
+                    "index": "0", 
+                    "script": "dup hash160 [ 4134d099f4b24b31c65ac2ca7ff9d561ecc0f7af ] equalverify checksig", 
                     "attachment": {
                         "type": "etp"
-                    }
+                    }, 
+                    "value": "100000000000", 
+                    "address": "MDqwRYEBqQXVxDQnUGpXJoTsH2RuxmXrrs"
+                }, 
+                {
+                    "index": "1", 
+                    "script": "dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                    "attachment": {
+                        "type": "etp"
+                    }, 
+                    "value": "4999100299920000", 
+                    "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
+                }
+            ], 
+            "height": "0", 
+            "version": "2"
+        }
+    }
+    ```
+    ***
+* # `listtxs`
+    List transactions details of this account.
+    ##### Parameters (optional)
+    1. `-a` or `[--address]` Address.
+    2. `-e` or `[--height]` Get tx according height. eg: -e start-height:end-height will return tx between [start-height, end-height)
+    3. `-i` or `[--index]` Page index.
+    4. `-l` or `[--limit]` Transaction count per page.
+    5. `-s` or `[--symbol]` Asset symbol.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Object` - return transactions
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"listtxs","params":["test", "123456"],"id":32}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 32, 
+        "result": {
+            "current_page": "1", 
+            "transaction_count": "3", 
+            "total_page": "1", 
+            "transactions": [
+                {
+                    "inputs": [
+                        {
+                            "script": "[ 0102 ]", 
+                            "address": ""
+                        }
+                    ], 
+                    "direction": "receive", 
+                    "hash": "1b101da51413938f75ccaa5608a9885a3ae2a5fb523caf3ca74bc284302dfc09", 
+                    "timestamp": "1509342591", 
+                    "height": "2", 
+                    "outputs": [
+                        {
+                            "etp-value": "300000000", 
+                            "script": "dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                            "own": "true", 
+                            "attachment": {
+                                "type": "etp"
+                            }, 
+                            "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
+                        }
+                    ]
+                }, 
+                {
+                    "inputs": [
+                        {
+                            "script": "[ 0101 ]", 
+                            "address": ""
+                        }
+                    ], 
+                    "direction": "receive", 
+                    "hash": "12704aff83538708690c5e231b6d35cbb211a1bcab164d94da0357034089832d", 
+                    "timestamp": "1509339103", 
+                    "height": "1", 
+                    "outputs": [
+                        {
+                            "etp-value": "300000000", 
+                            "script": "dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                            "own": "true", 
+                            "attachment": {
+                                "type": "etp"
+                            }, 
+                            "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
+                        }
+                    ]
+                }, 
+                {
+                    "inputs": [
+                        {
+                            "script": "[ 36653634633230393862383462303461306439663631613630643562633866356638306633376531396633616439633339626665343139646234323262333363 ]", 
+                            "address": ""
+                        }
+                    ], 
+                    "direction": "receive", 
+                    "hash": "3aa85dd716bd94cab771a93ea8d0ae15df63f11ba01b298ac7091f07cc2da880", 
+                    "timestamp": "1508986440", 
+                    "height": "0", 
+                    "outputs": [
+                        {
+                            "etp-value": "5000000000000000", 
+                            "script": "dup hash160 [ 2759a0422370c52ac7bc57f6b3a082877bf40400 ] equalverify checksig", 
+                            "own": "true", 
+                            "attachment": {
+                                "type": "etp"
+                            }, 
+                            "address": "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV"
+                        }
+                    ]
                 }
             ]
         }
+    }
+    ```
+    ***
+* # `xfetchbalance`
+    xfetchbalance
+    ##### Parameters (positional)
+    1. `ADDRESS` Address.
+    ```js
+    params:[
+        "ADDRESS"
     ]
-}
+     ```
+    ##### Returns
+    `Object` - 
 
-```
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"xfetchbalance","params":["MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"],"id":33}'
 
-
-### sendfrom
-This is a sample command that will send transaction specifically.
-
-**My change will goes to my sender address.**
-```bash
-./mvs-cli sendfrom chenhao chenhao tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ 100000000
-```
-```json
-{
-    "transaction": {
-        "hash": "deea7cb817ca27936d5c77178b6b1fffcde4ca83a5e5f6ce0d764319f756618c",
-        "inputs": [
-            {
-                "address": "tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt",
-                "previous_output": {
-                    "hash": "de4688477aaa30eb3e45f7f78561c9d306b60235749f8065b44af275eab6ec3b",
-                    "index": "1"
-                },
-                "script": "[ 3044022028d44bb4d3cc37db59aaa0415bd62e04f972dc92019531bdcae39f56f545b46e022024851d8a04125c1d20f7f8db5f45f9313e145b77aae47900a7be51624fcc75fe01 ] [ 023eae2ac21e34929345d1323f81d29668688a61aaa91527fc4f8a71ac090b72b0 ]",
-                "sequence": "4294967295"
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 33, 
+        "result": {
+            "balance": {
+                "frozen": "0", 
+                "received": "0", 
+                "confirmed": "0", 
+                "unspent": "0", 
+                "address": "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"
             }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "index": "0",
-                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
-                "script": "dup hash160 [ f009dd1d8e5fed1bf95afb7f1e208e963b6ee430 ] equalverify checksig",
-                "value": "100000000",
-                "attachment": {
-                    "type": "etp"
-                }
-            },
-            {
-                "index": "1",
-                "address": "tVfAVefMQ2xifDyW5fNqRbH7qSxpuUDypt", // mychange here
-                "script": "dup hash160 [ f95f5272a1d8219035fadd48c06561c56026da35 ] equalverify checksig",
-                "value": "99980000",
-                "attachment": {
-                    "type": "etp"
-                }
-            }
-        ],
-        "version": "1"
-    }
-}
-```
-
-### send
-**My change goes to one random existed address of my account.**
-```bash
-./mvs-cli send chenhao chenhao  tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ 100000000
-```
-```json
-{
-    "transaction": {
-        "hash": "f1dfefd3c7d515700fbec92f86cf0194377e2c872021310f985b6381562dc910",
-        "inputs": [
-            {
-                "address": "tMe7kzY2riAPh7cNDgr97choBkbNnQPu1y",
-                "previous_output": {
-                    "hash": "e32a01a71d764c595f6113e603dc4bc9dca666702265345d4deb09d4dd09ae11",
-                    "index": "1"
-                },
-                "script": "[ 3044022021b1a11570a1a3f6a4137f13f8ecddf0c0cdbab94183b2d7c5c7e0d96b794793022068888553d0ca8b61ce731f8b7f43e2c42766fece81f9ed8da73fae83ffcfcdcb01 ] [ 03369e1179a441c27651349af19aaec7384b4793fe3740fcb94dab955c0c2954b5 ]",
-                "sequence": "4294967295"
-            }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "index": "0",
-                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
-                "script": "dup hash160 [ f009dd1d8e5fed1bf95afb7f1e208e963b6ee430 ] equalverify checksig",
-                "value": "100000000",
-                "attachment": {
-                    "type": "etp"
-                }
-            },
-            {
-                "index": "1",
-                "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp", // mychange here
-                "script": "dup hash160 [ b955ec8cc2a3521c429118dc381950392810a8da ] equalverify checksig",
-                "value": "99980000",
-                "attachment": {
-                    "type": "etp"
-                }
-            }
-        ],
-        "version": "1"
-    }
-}
-```
-
-### sendmore
-send to multi-receivers.
-
-**My change goes to one existed random address of my account, but you can also specify a address which option --mychange.**
-```bash
-./mvs-cli sendmore chenhao chenhao  -r tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ:100000000 -m tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp
-```
-```json
-{
-    "transaction": {
-        "hash": "2546f9890c807cb7836836af6bad5bcc2eca31959ce436e799c77b03f2af03fa",
-        "inputs": [
-            {
-                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
-                "previous_output": {
-                    "hash": "f1dfefd3c7d515700fbec92f86cf0194377e2c872021310f985b6381562dc910",
-                    "index": "0"
-                },
-                "script": "[ 3045022100d6953369049c5779c5b61e1d9dafa723e93ef49d9dd98537af7aec3b6db0b8fe0220570ab848c3ad41098770ee2e6e55657c0d1d779bf69f7fef331cbe8e0dd41d8d01 ] [ 03b7810a12b300f1246778648ea57bd63edd260bac8016dde3175d613f5740b644 ]",
-                "sequence": "4294967295"
-            },
-            {
-                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
-                "previous_output": {
-                    "hash": "deea7cb817ca27936d5c77178b6b1fffcde4ca83a5e5f6ce0d764319f756618c",
-                    "index": "0"
-                },
-                "script": "[ 30440220210d84a37928c1fdad1b25a5ffac4be9f6674a3d2e149e1dfce089a2b3469f0302201a019411f1654c73ddc7ff9157faa21adefe2040374e9febaceaff83bb15c72501 ] [ 03b7810a12b300f1246778648ea57bd63edd260bac8016dde3175d613f5740b644 ]",
-                "sequence": "4294967295"
-            }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "index": "0",
-                "address": "tPpZzPL99rLqYZpfn4ZdCXHinzDg8ZY3Kp", // mychange here
-                "script": "dup hash160 [ b955ec8cc2a3521c429118dc381950392810a8da ] equalverify checksig",
-                "value": "99990000",
-                "attachment": {
-                    "type": "etp"
-                }
-            },
-            {
-                "index": "1",
-                "address": "tUop3B6TJMHUSVM4jxyGgaf2rJ8wENiGtQ",
-                "script": "dup hash160 [ f009dd1d8e5fed1bf95afb7f1e208e963b6ee430 ] equalverify checksig",
-                "value": "100000000",
-                "attachment": {
-                    "type": "etp"
-                }
-            }
-        ],
-        "version": "1"
-    }
-}
-```
-
-## >>> Assets (updating)
-Assets is a token which is attached on ETP UTXO.
-
-### listassets
-list entire network assets if without specify account.
-```bash
-./mvs-cli listassets
-```
-```json
-{
-    "assets": [
-        {
-            "symbol": "GLORY",
-            "maximum_supply": "81",
-            "decimal_number": "0",
-            "issuer": "jym",
-            "address": "tSuXGYwk5SiUE1JnidGrLeXqvzvyb2ycTD",
-            "description": "9*9",
-            "status": "issued",
-            "height": "929"
-        },
-        {
-            "symbol": "LCN",
-            "maximum_supply": "100000000",
-            "decimal_number": "0",
-            "issuer": "leo",
-            "address": "tASg3uES813NkxpT6VxNBe6ZpVzTCTswdK",
-            "description": "LEO COIN",
-            "status": "issued",
-            "height": "9120"
         }
-    ]
-}
-```
-### getaccountasset 
-Old version
-```bash
-./mvs-cli getaccountasset chenhao chenhao
-```
-```json
-{
-    "assets": [
-        {
-            "symbol": "CHENHAO.T5",
-            "quantity": "9999989976999990",
-            "decimal_number": "8",
-            "status": "unspent"
-        },
-        {
-            "symbol": "BTC.SUN",
-            "quantity": "11",
-            "decimal_number": "10",
-            "status": "unspent"
-        },
-        {
-            "symbol": "REALSTEEL",
-            "quantity": "2",
-            "decimal_number": "0",
-            "status": "unspent"
-        }
-    ]
-}
-```
-
-Version 0.7.0
-```bash
-./mvs-cli getaccountasset chenhao chenhao
-```
-```json
-./mvs-cli getaccountasset test4 123456
-{
-    "assets": [
-        {
-            "symbol": "SUN",
-            "address": "tDm2xzMJQPWeCEoRVCwMEezfyRZTQW7VSu",
-            "quantity": "1000",
-            "status": "unspent"
-        },
-        {
-            "symbol": "SUN",
-            "address": "",
-            "quantity": "1000",
-            "decimal_number": "1",
-            "status": "unissued"
-        }
-    ]
-}
-```
-
-### createasset
-Create asset at local, will be pushed to metaverse blockchain by command 'issue'.
-```bash
-./mvs-cli createasset chenhao chenhao -d "chenhao test6" -s CHENHAO.T6 -v 10000000 -n 0
-```
-```json
-{
-    "asset": {
-        "symbol": "CHENHAO.T6",
-        "maximum-supply": "10000000",
-        "decimal_number": "0",
-        "issuer": "chenhao",
-        "address": "",
-        "description": "chenhao test6"
     }
-}
-```
-### issue
-Publish asset to the blockchain.
-```bash
-./mvs-cli issue chenhao chenhao CHENHAO.T6
-```
-```json
-{
-    "transaction": {
-        "hash": "679d25fc97797e37da5f58a624399c61c77db39662b375a2f2b2a6e277c9106a",
-        "inputs": [
-            {
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "previous_output": {
-                    "hash": "d7a02a444efa18886d3eb4c1690ba30ba8d3ada21e9f98861ad7d051bc6c882f",
-                    "index": "0"
-                },
-                "script": "[ 304402204164ff4e70febab54acdada9b53f097455f4888aa202a083818b5433783a06c102204b7da7f3e99d0b6681a5b0f6412f29d1a3653441e0f23b3eb1293363102155bb01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
-                "sequence": "4294967295"
-            },
-            {
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "previous_output": {
-                    "hash": "868ed1eabb458358544d6466f45e7d340e0dd0bf733af43fcc25720c4c8aad62",
-                    "index": "0"
-                },
-                "script": "[ 304402201d209a3941d9564ae76370d168ac875e1eb09f98a53c69dd222a2137794e36c60220746e5d51e40d63279a59bab6d1143a0529b3906509907f1f32f44e67258f739201 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
-                "sequence": "4294967295"
-            },
-            {
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "previous_output": {
-                    "hash": "a755818c754fdcfc17948ac3ec4aae72f058f7d17f185433620388dd6fed1d0b",
-                    "index": "0"
-                },
-                "script": "[ 30450221008e61b5cede1b4a17c9a1265cb3b3cd7c5eccd67f87f2961caca526544a460367022078a95d929bc3893bbeb06d8cd61d139859066785bae50fc1e7f6bb381d41ccb101 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
-                "sequence": "4294967295"
-            },
-            {
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "previous_output": {
-                    "hash": "7ebca3c84a7c25ca0c97accda3b369d63415520905a95a493223323517bba91d",
-                    "index": "0"
-                },
-                "script": "[ 3045022100d0828ea5ef5896bcdd8d07bb77d37debbbd840fa84eb51a00a1c70aca4dbf5bf022021282ee544625585578c44b2e992ade8ef56b4bdfa8cf9023666b506e5ed8d0f01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
-                "sequence": "4294967295"
-            }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "index": "0",
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "script": "dup hash160 [ 451defdf3adbac10ac55e611048649fc832797de ] equalverify checksig",
-                "value": "0",
-                "attachment": {
-                    "type": "asset-issue",
-                    "symbol": "CHENHAO.T6",
-                    "quantity": "10000000",
-                    "decimal_number": "0",
-                    "issuer": "chenhao",
-                    "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                    "description": "chenhao test6"
-                }
-            },
-            {
-                "index": "1",
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "script": "dup hash160 [ 451defdf3adbac10ac55e611048649fc832797de ] equalverify checksig",
-                "value": "200000000",
-                "attachment": {
-                    "type": "etp"
-                }
-            }
-        ],
-        "version": "2"
-    }
-}
-```
-### getaddressasset
-non-account command.
-```bash
-./mvs-cli getaddressasset tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4 
-```
-```json
-{
-    "assets": [
-        {
-            "symbol": "CHENHAO.T5",
-            "quantity": "9999989976999990",
-            "decimal_number": "8",
-            "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-            "status": "unspent"
-        },
-        {
-            "symbol": "CHENHAO.T6",
-            "quantity": "10000000",
-            "decimal_number": "0",
-            "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-            "status": "unspent"
-        }
+    ```
+    ***
+* # `xfetchutxo`
+    xfetchutxo
+    ##### Parameters (positional)
+    1. `AMOUNT` Amount.
+    2. `ADDRESS` Address.
+    ```js
+    params:[
+        "AMOUNT", 
+        "ADDRESS"
     ]
-}
-```
+     ```
+    ##### Returns
+    `Object` - 
 
-### sendasset
-```bash
-./mvs-cli sendasset chenhao chenhao tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m CHENHAO.T6 10
-```
-```json
-{
-    "transaction": {
-        "hash": "71385ffe6d878fc586def553ceb6c9ae65e868289525f7133630d80dbe1e60e4",
-        "inputs": [
-            {
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "previous_output": {
-                    "hash": "487feae9ba68ca4e915a475d909442b427bae401eeb5d6cdd51a30a0c3e05253",
-                    "index": "0"
-                },
-                "script": "[ 3045022100f9b23047e684a82f62a01563c91fa323ebf76e0dc66f838d77a5cf2887cb900502205e389d54e4d4d38f226461b07edf3479777915ca9cb1841010e6133e3f6c1f1b01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
-                "sequence": "4294967295"
-            },
-            {
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "previous_output": {
-                    "hash": "679d25fc97797e37da5f58a624399c61c77db39662b375a2f2b2a6e277c9106a",
-                    "index": "0"
-                },
-                "script": "[ 30450221009917ef5e7807ba5f55fdc084792fbf967b83d079994afbdb4caf33fb7c069a4202200826d61e42eb189a592d909840f269d03fc1965484feb2aea3f00f00874af3cf01 ] [ 0330e6a6df5dd73273f4af26cd858864b447bf8f04c900969334a005f52a6d060f ]",
-                "sequence": "4294967295"
-            }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "index": "0",
-                "address": "tCtwTim6PWGd9KjSnoKLW5MYtCH4JnT72m",
-                "script": "dup hash160 [ 418020a92bffb15b7c0564c43aafeea6b21b8ac8 ] equalverify checksig",
-                "value": "0",
-                "attachment": {
-                    "type": "asset-transfer",
-                    "symbol": "CHENHAO.T6",
-                    "quantity": "10"
-                }
-            },
-            {
-                "index": "1",
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "script": "dup hash160 [ 451defdf3adbac10ac55e611048649fc832797de ] equalverify checksig",
-                "value": "299990000",
-                "attachment": {
-                    "type": "etp"
-                }
-            },
-            {
-                "index": "2",
-                "address": "tDE4Y5zjBb9m63ZuDfzGa2Qs5jMNeqW5e4",
-                "script": "dup hash160 [ 451defdf3adbac10ac55e611048649fc832797de ] equalverify checksig",
-                "value": "0",
-                "attachment": {
-                    "type": "asset-transfer",
-                    "symbol": "CHENHAO.T6",
-                    "quantity": "9999990"
-                }
-            }
-        ],
-        "version": "2"
-    }
-}
-```
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"xfetchutxo","params":["0", "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"],"id":34}'
 
-Check balance of this asset with this account:
-```bash
-./mvs-cli listassets chenhao chenhao
-```
-```json
-{
-    "assets": [
-        {
-            "symbol": "CHENHAO.T6",
-            "quantity": "9999990",
-            "decimal_number": "0",
-            "status": "unspent"
-        },
-        {
-            "symbol": "CHENHAO.T5",
-            "quantity": "9999989976999990",
-            "decimal_number": "8",
-            "status": "unspent"
-        },
-        {
-            "symbol": "BTC.SUN",
-            "quantity": "11",
-            "decimal_number": "10",
-            "status": "unspent"
-        },
-        {
-            "symbol": "REALSTEEL",
-            "quantity": "2",
-            "decimal_number": "0",
-            "status": "unspent"
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 34, 
+        "result": {
+            "points": [
+                {
+                    "index": "1", 
+                    "hash": "7cd20505a86400120c82be4f56d3c07a81007d51976dfc5e952296fce95afbad"
+                }
+            ], 
+            "change": "4999100299920000"
         }
-    ]
-}
-```
-
-### issuefrom
-### sendassetfrom
-```bash
-./mvs-cli sendassetfrom mvs_test1 123456 t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N tCYBVEZPvRcPfiTGycY161kssPamedUDTR WANDASHEN1 10
-```
-```json
-{
-    "transaction": {
-        "hash": "370a1d2b6e92eeaaa24750208bd8eba2cb73120ae300469872b326457ccfaa20",
-        "inputs": [
-            {
-                "address": "t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N",
-                "previous_output": {
-                    "hash": "af734e17fc4beecdc31ab037948946700769e2c9678ff592ec3e87db7e5cd415",
-                    "index": "1"
-                },
-                "script": "[ 3045022100a787741a729b331c15a071d8595205db6eaa8fcef87e0b82ae2d35c8e566c138022068176587307a6e8a4aa7f30bc2a52b7fcccfc80315e95b9b112f79a4d1b58b4001 ] [ 03553cdc1bd80ec14f91e5c50e8e0ed92e421c828786dd1f9c5021f3a22096eeee ]",
-                "sequence": "4294967295"
-            },
-            {
-                "address": "t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N",
-                "previous_output": {
-                    "hash": "21586c36cd20d33671a494ed71de5d603c11d23d0c349f8c18427f0cb1439836",
-                    "index": "0"
-                },
-                "script": "[ 30440220665b15a7d5a330ca8502b17cfb1fa3f4de5489b27f577c654aa13a72d5612e8402203202cc1dae832a5d1e8722bdd3cbdade01e73b4be0b710c4b5625d326739272701 ] [ 03553cdc1bd80ec14f91e5c50e8e0ed92e421c828786dd1f9c5021f3a22096eeee ]",
-                "sequence": "4294967295"
-            }
-        ],
-        "lock_time": "0",
-        "outputs": [
-            {
-                "index": "0",
-                "address": "tCYBVEZPvRcPfiTGycY161kssPamedUDTR",
-                "script": "dup hash160 [ 3d9319ccd7f58814ae674501e9c861407fc7e803 ] equalverify checksig",
-                "value": "0",
-                "attachment": {
-                    "type": "asset-transfer",
-                    "symbol": "WANDASHEN1",
-                    "quantity": "10"
-                }
-            },
-            {
-                "index": "1",
-                "address": "t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N",
-                "script": "dup hash160 [ 08694acb45263f8b38ebdb28b42aba982bb1ce3a ] equalverify checksig",
-                "value": "229960000",
-                "attachment": {
-                    "type": "etp"
-                }
-            },
-            {
-                "index": "2",
-                "address": "t7h5b9svF5yXS8jPU7SzeRjDtsw8nAEA5N",
-                "script": "dup hash160 [ 08694acb45263f8b38ebdb28b42aba982bb1ce3a ] equalverify checksig",
-                "value": "0",
-                "attachment": {
-                    "type": "asset-transfer",
-                    "symbol": "WANDASHEN1",
-                    "quantity": "2290"
-                }
-            }
-        ],
-        "version": "2"
     }
-}
+    ```
+    ***
+>## `Assets`
+* # `createasset`
+    createasset
+    ##### Parameters (optional)
+    1. `-d` or `[--description]` The asset description.
+    2. `-i` or `[--issuer]` The asset issuer.defaults to account name.
+    3. `-n` or `[--decimalnumber]` The asset amount decimal number.
+    4. `-s` or `[--symbol]` The asset symbol/name. Global unique.
+    5. `-v` or `[--volume]` The asset maximum supply volume.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"createasset","params":["test", "123456"],"id":35}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 35, 
+        "error": {
+            "message": "the option '--symbol' is required but missing", 
+            "code": 1021
+        }
+    }
+    ```
+    ***
+* # `deleteunissuedasset`
+    deleteunissuedasset
+    ##### Parameters (optional)
+    1. `-s` or `[--symbol]` The asset symbol/name. Global unique.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"deleteunissuedasset","params":["test", "123456"],"id":36}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 36, 
+        "error": {
+            "message": "the option '--symbol' is required but missing", 
+            "code": 1021
+        }
+    }
+    ```
+    ***
+* # `getaccountasset`
+    getaccountasset
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `SYMBOL` Asset symbol.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "SYMBOL"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getaccountasset","params":["test", "123456", "ZGC"],"id":37}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 37, 
+        "result": {
+            "assets": ""
+        }
+    }
+    ```
+    ***
+* # `getaddressasset`
+    getaddressasset
+    ##### Parameters (positional)
+    1. `ADDRESS` address
+    ```js
+    params:[
+        "ADDRESS"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getaddressasset","params":["MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"],"id":38}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 38, 
+        "result": {
+            "assets": ""
+        }
+    }
+    ```
+    ***
+* # `getasset`
+    getasset
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `SYMBOL` Asset symbol.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "SYMBOL"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getasset","params":["test", "123456", "ZGC"],"id":39}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 39, 
+        "result": {
+            "assets": [
+                {
+                    "status": "issued", 
+                    "description": "zgc", 
+                    "symbol": "ZGC", 
+                    "decimal_number": "0", 
+                    "maximum_supply": "100000", 
+                    "address": "MWUPQtCw2inJo1fmo8VnKGkedsgFZDkQf3", 
+                    "issuer": "18390871195"
+                }
+            ]
+        }
+    }
+    ```
+    ***
+* # `issue`
+    issue
+    ##### Parameters (optional)
+    1. `-f` or `[--fee]` The fee of tx. default_value 10 etp
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `SYMBOL` issued asset symbol
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "SYMBOL"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"issue","params":["test", "123456", "ZGC"],"id":40}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 40, 
+        "error": {
+            "message": "asset symbol is already exist in blockchain", 
+            "code": 5009
+        }
+    }
+    ```
+    ***
+* # `issuefrom`
+    issuefrom
+    ##### Parameters (optional)
+    1. `-f` or `[--fee]` The fee of tx. default_value 10 etp
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `ADDRESS` target address
+    4. `SYMBOL` issued asset symbol
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "ADDRESS", 
+        "SYMBOL"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"issuefrom","params":["test", "123456", "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2", "ZGC"],"id":41}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 41, 
+        "error": {
+            "message": "asset symbol is already exist in blockchain", 
+            "code": 5009
+        }
+    }
+    ```
+    ***
+* # `listassets`
+    list assets details.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"listassets","params":["test", "123456"],"id":42}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 42, 
+        "result": {
+            "assets": ""
+        }
+    }
+    ```
+    ***
+* # `sendasset`
+    sendasset
+    ##### Parameters (optional)
+    1. `-f` or `[--fee]` The fee of tx. default_value 0.0001 etp
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `ADDRESS` Asset receiver.
+    4. `SYMBOL` Asset symbol/name.
+    5. `AMOUNT` Asset count.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "ADDRESS", 
+        "SYMBOL", 
+        "AMOUNT"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"sendasset","params":["test", "123456", "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2", "ZGC", "100000000000"],"id":43}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 43, 
+        "error": {
+            "message": "not enough etp in from address or you are't own from address!", 
+            "code": 5302
+        }
+    }
+    ```
+    ***
+* # `sendassetfrom`
+    sendassetfrom
+    ##### Parameters (optional)
+    1. `-f` or `[--fee]` The fee of tx. default_value 0.0001 etp
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `FROMADDRESS` from address
+    4. `TOADDRESS` target address
+    5. `SYMBOL` asset symbol
+    6. `AMOUNT` The asset amount shares
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "FROMADDRESS", 
+        "TOADDRESS", 
+        "SYMBOL", 
+        "AMOUNT"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"sendassetfrom","params":["test", "123456", "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2", "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV", "ZGC", "100000000000"],"id":44}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 44, 
+        "error": {
+            "message": "not enough etp in from address or you are't own from address!", 
+            "code": 5302
+        }
+    }
+    ```
+    ***
+>## `MultiSign`
+* # `createmultisigtx`
+    createmultisigtx
+    ##### Parameters (optional)
+    1. `-f` or `[--fee]` The fee of tx. default_value 0.0001 etp
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `FROMADDRESS` Send from this address
+    4. `TOADDRESS` Send to this address
+    5. `AMOUNT` How many you will spend
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "FROMADDRESS", 
+        "TOADDRESS", 
+        "AMOUNT"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"createmultisigtx","params":["test", "123456", "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2", "MBVDxEdhpyA1SvAnFhRxuUmsh5TsaURieV", "100000000000"],"id":45}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 45, 
+        "error": {
+            "message": "from address is not script address.", 
+            "code": 4015
+        }
+    }
+    ```
+    ***
+* # `deletemultisig`
+    deletemultisig
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `ADDRESS` The multisig script corresponding address.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "ADDRESS"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"deletemultisig","params":["test", "123456", "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2"],"id":46}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 46, 
+        "error": {
+            "message": "MEhwjsxeqVwPzWFqxzAPcFqnh3HSdgUuS2 multisig record not found.", 
+            "code": 5203
+        }
+    }
+    ```
+    ***
+* # `getnewmultisig`
+    getnewmultisig
+    ##### Parameters (optional)
+    1. `-d` or `[--description]` multisig record description.
+    2. `-k` or `[--publickey]` cosigner public key used for multisig
+    3. `-m` or `[--signaturenum]` Account multisig signature number.
+    4. `-n` or `[--publickeynum]` Account multisig public key number.
+    5. `-s` or `[--selfpublickey]` the public key belongs to this account.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"getnewmultisig","params":["test", "123456"],"id":47}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 47, 
+        "error": {
+            "message": "the option '--publickeynum' is required but missing", 
+            "code": 1021
+        }
+    }
+    ```
+    ***
+* # `listmultisig`
+    listmultisig
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"listmultisig","params":["test", "123456"],"id":48}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 48, 
+        "result": {
+            "multisig": ""
+        }
+    }
+    ```
+    ***
+* # `signmultisigtx`
+    signmultisigtx
+    ##### Parameters (optional)
+    1. `-b` or `[--broadcast]` Broadcast the tx if it is fullly signed.
+    ##### Parameters (positional)
+    1. `ACCOUNTNAME` Account name.
+    2. `ACCOUNTAUTH` Account password/authorization.
+    3. `TRANSACTION` The input Base16 transaction to sign.
+    ```js
+    params:[
+        "ACCOUNTNAME", 
+        "ACCOUNTAUTH", 
+        "TRANSACTION"
+    ]
+     ```
+    ##### Returns
+    `Object` - 
+
+    ##### Example
+    ```js
+    // Request
+    curl -X POST --data '{"jsonrpc":"2.0","method":"signmultisigtx","params":["test", "123456", "TRANSACTION"],"id":49}'
+
+    // Response
+    {
+        "jsonrpc": "2.0", 
+        "id": 49, 
+        "error": {
+            "message": "the argument ('TRANSACTION') for option '--TRANSACTION' is invalid", 
+            "code": 1021
+        }
+    }
+    ```
+    ***
