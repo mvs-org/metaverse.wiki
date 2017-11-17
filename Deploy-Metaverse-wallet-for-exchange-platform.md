@@ -86,7 +86,7 @@ Regarding user deposit, the exchange need to be informed about the following:
 
 * Metaverse blockchain has only one main chain without side chains, will not fork, and will not have isolated blocks. you can find blocks information on <https://explorer.mvs.org>.
 
-* A transaction recorded in Metaverse blockchain cannot be tampered with, which mean a confirmation represents a deposit success. we recommand the confirmation number over 40.
+* A transaction recorded in Metaverse blockchain cannot be tampered with, which mean a confirmation represents a deposit success. we recommand the confirmation number over 30.
 
 * There is no notification when the amount of asset in an address changes. The metaverse wallet DOES have an interface(listtxs) to query all transactions for an address. See details <https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-transaction>.
 
@@ -105,4 +105,4 @@ Regarding user deposit, the exchange need to be informed about the following:
 ## CAUTION PLEASE
 * Metaverse wallet can combine small etp automaticly, no need to group small changes manually.
 * When sending assets , if use command 'send', my changes will go back to a random address belongs to this account. **So we strongly recommand exchange platform to use 'sendfrom'/'sendmore'.**
-
+* Those ETPs on Metaverse blockchain has 2 types, normal ETP and frozen-ETP, Metaverse provides a freezing function that allows users to receive interest if they lock their ETP in a deposit for a certain period of time. Users could select an exchange's ETP address as their ETP address, immediately obtain their principle and interest in the exchange wallet, and trade it against BTC and other trading pairs.
