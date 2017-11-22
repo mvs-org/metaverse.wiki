@@ -993,7 +993,7 @@ sign raw transaction created by createrawtx command
 ```
 
 ### decoderawtx
-version 0.7.2 supported
+version 0.7.2 support
 
 decode signed or not raw transactoin to json output
 ```bash
@@ -1155,7 +1155,7 @@ decode signed or not raw transactoin to json output
 ```
 
 ### sendrawtx
-version 0.7.2 supported
+version 0.7.2 support
 
 send signed raw transaction to network. it will fail if the transaction not pass validation check
 ```bash
