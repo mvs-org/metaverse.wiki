@@ -1,6 +1,6 @@
 # SPECIFICATION
-
-*please replace '$some' with your own parameter as below.*
+ 
+*please replace '$paramaters' with your own parameter as below.*
 
 **All Json-rpc call POST HTTP request to '127.0.0.1:8820'**.
 
@@ -24,9 +24,6 @@ Obviously, you should use help command for all commands.
 # see help message of this command
 ./mvs-cli help $command
 ```
-Check here for the instance of source codes: <https://github.com/ViewBTC/mvs-exchange-tools> (keep updating).
-
-Some [Documentation For Server Setup](http://blog.mvs.live/metaverse-setup-guide-for-service/) in Chinese.
 
 # CALL LIST
 ## >>> Blocks
