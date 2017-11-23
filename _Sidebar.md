@@ -1,8 +1,8 @@
 ### Menu
 * **Developers Guide**
-  * [Developers Guide](https://dev.mvs.org)
-  * [Developers Guide zh-cn中文](https://dev-zh.mvs.org)
-  * [Documents for Exchange platform](https://github.com/mvs-org/metaverse/wiki/Deploy-Metaverse-wallet-for-exchange-platform)
+  * [Metaverse Docs](https://docs.mvs.org)
+  * [Documents for Exchange platform](http://docs.mvs.org/docs/deploy-wallet-for-exchange-platform.html)
+
   * [JSON-RPC API Call List](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List)
     * [Blocks](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-blocks)
     * [Account](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-account)
@@ -11,8 +11,7 @@
     * [Assets](https://github.com/mvs-org/metaverse/wiki/Metaverse-API-Call-List#-assets-updating)
 
 * **Wallet Releasenotes**
-  * [latest-releasenotes](http://blog.mvs.live/latest-releasenotes/)
-  * [history-releasenotes](http://blog.mvs.live/history-releasenotes/)
+  * [Releasenotes](http://docs.mvs.org/news/)
 
 * **Code Guide**
   * [Style-Guide](https://github.com/mvs-org/metaverse/wiki/Style-Guide)
